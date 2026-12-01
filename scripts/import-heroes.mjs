@@ -409,10 +409,15 @@ for (const entry of manifest.heroes) {
 	const imageDir = path.join(root, "public/images/hero", slug);
 	const publicPath = (file) => `/images/hero/${slug}/${file}`;
 
-	// Portrait (used on the roster card).
+	// Portrait (used on the roster card). A hand-picked thumbnail in
+	// reference/thumbnails/<slug>.png wins over the game's own portrait.
+	const thumbnail = path.join(root, "reference/thumbnails", `${slug}.png`);
 	let portrait = override.portrait;
-	if (!portrait) {
-		copyFile(path.join(sourceDir, "portrait.png"), path.join(imageDir, "portrait.png"));
+	if (portrait && fs.existsSync(thumbnail)) {
+		copyFile(thumbnail, path.join(root, "public", portrait));
+	} else if (!portrait) {
+		const source = fs.existsSync(thumbnail) ? thumbnail : path.join(sourceDir, "portrait.png");
+		copyFile(source, path.join(imageDir, "portrait.png"));
 		portrait = publicPath("portrait.png");
 	}
 
