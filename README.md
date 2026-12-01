@@ -22,7 +22,7 @@ Built with **Next.js 16** (App Router), **React 19**, **TypeScript** and **Tailw
   - every control has a visible focus outline;
   - Escape closes the mobile menu;
   - autoplaying videos pause for visitors who prefer reduced motion.
-- **Static and fast:** every hero and card page is pre-rendered at build time, and unknown URLs return a real 404. Ability clips only download when they scroll near the screen, and each one shows a poster frame until it plays. On mobile, Lighthouse scores the hero pages at 99 for performance, with 100 for best practices and SEO.
+- **Static and fast:** every hero and card page is pre-rendered at build time, and unknown URLs return a real 404. Ability clips only download when they scroll near the screen, and each one shows a poster frame until it plays. On mobile, Lighthouse scores the hero pages at 98 for performance and 100 for accessibility, best practices and SEO.
 - **Social previews:** every hero has its own 1200×630 preview image (art, name, role and class) generated at build time with `next/og`, so links shared on LinkedIn or in a job application show a proper card.
 
 | Roster | Abilities |
