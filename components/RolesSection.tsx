@@ -1,5 +1,24 @@
+import Image from "next/image";
 import Link from "next/link";
-import { roles } from "@/data/roles";
+import MapLayer, { type MapArea } from "@/components/MapLayer";
+import { heroes } from "@/data/heroes";
+import { roles, type RoleSlug } from "@/data/roles";
+
+// Where each role plays on the map, and three heroes who play it.
+const roleDetails: Record<RoleSlug, { area: MapArea; heroes: string[] }> = {
+	offlane: { area: "left", heroes: ["kwang", "sevarog", "aurora"] },
+	mid: { area: "mid", heroes: ["gideon", "countess", "shinbi"] },
+	jungle: { area: "jungle", heroes: ["khaimera", "grux", "rampage"] },
+	carry: { area: "right", heroes: ["sparrow", "twinblast", "murdock"] },
+	support: { area: "right", heroes: ["muriel", "narbash", "phase"] },
+};
+
+function featuredHeroes(slugs: string[]) {
+	return slugs.flatMap((slug) => {
+		const hero = heroes.find((h) => h.slug === slug);
+		return hero?.status === "complete" ? [hero] : [];
+	});
+}
 
 export default function RolesSection() {
 	return (
@@ -28,8 +47,31 @@ export default function RolesSection() {
 						<Link
 							key={role.slug}
 							href={`/heroes?role=${role.slug}`}
-							className="group relative flex flex-col justify-between gap-12 overflow-hidden bg-[#0b0f14] p-6 transition-all duration-300 hover:bg-[#111820] focus-visible:bg-[#111820] focus-visible:outline focus-visible:outline-1 focus-visible:-outline-offset-1 focus-visible:outline-amber-400 md:min-h-80"
+							className="group relative flex flex-col justify-between gap-8 overflow-hidden bg-[#0b0f14] p-6 transition-all duration-300 hover:bg-[#111820] focus-visible:bg-[#111820] focus-visible:outline focus-visible:outline-1 focus-visible:-outline-offset-1 focus-visible:outline-amber-400 md:min-h-80"
 						>
+							{/* Where the role plays, with three of its heroes */}
+							<div className="relative -mx-6 -mt-6 mb-2 aspect-[16/9] overflow-hidden border-b border-white/10 md:aspect-square">
+								<div className="absolute inset-[6%] opacity-70 transition-opacity duration-500 group-hover:opacity-35 group-focus-visible:opacity-35">
+									<MapLayer
+										lit={{ [roleDetails[role.slug].area]: 1 }}
+										mapOpacity={0.55}
+										sizes="(max-width: 768px) 60vw, 220px"
+										className="h-full w-auto mx-auto"
+									/>
+								</div>
+
+								<div className="absolute inset-x-0 bottom-4 flex justify-center">
+									{featuredHeroes(roleDetails[role.slug].heroes).map((hero) => (
+										<div
+											key={hero.slug}
+											className="relative -mx-2 aspect-square w-[18%] md:w-[28%] overflow-hidden border border-white/20 bg-[#0b0f14] shadow-[0_6px_20px_rgb(0_0_0/0.7)] transition-all duration-500 ease-out group-hover:mx-1 group-hover:-translate-y-2 group-focus-visible:mx-1 group-focus-visible:-translate-y-2"
+										>
+											<Image src={hero.portrait} alt="" fill sizes="80px" className="object-cover" />
+										</div>
+									))}
+								</div>
+							</div>
+
 							{/* Number */}
 							<div className="flex items-center justify-between">
 								<span className="text-xs tracking-[0.3em] text-amber-400">

@@ -1,4 +1,47 @@
+"use client";
+
+import { useState } from "react";
+import MapLayer, { type MapArea } from "@/components/MapLayer";
+
+const areas: { area: MapArea; number: string; title: string; description: string }[] = [
+	{
+		area: "left",
+		number: "01",
+		title: "Offlane",
+		description: "A long solo lane. Hold your ground, create pressure, and fight from the edge of the battlefield.",
+	},
+	{
+		area: "mid",
+		number: "02",
+		title: "Mid Lane",
+		description: "The shortest route between the bases. Control the center and reach either side of the map quickly.",
+	},
+	{
+		area: "right",
+		number: "03",
+		title: "Duo Lane",
+		description: "A carry and a support share this lane, working together to control their side of the map.",
+	},
+	{
+		area: "jungle",
+		number: "04",
+		title: "Jungle",
+		description: "Paths, camps and the river between the lanes. Junglers move through it to strike where they're least expected.",
+	},
+];
+
+/**
+ * The battlefield map with one card per lane. Hovering or focusing a card
+ * lights its lane up on the map; tapping does the same on touch screens.
+ */
 export default function BattlefieldSection() {
+	const [active, setActive] = useState<MapArea | null>(null);
+
+	// With nothing selected, every lane glows faintly so the layout reads at a glance.
+	const lit: Partial<Record<MapArea, number>> = active
+		? { [active]: 1 }
+		: { left: 0.35, mid: 0.35, right: 0.35 };
+
 	return (
 		<section id="battlefield" className="scroll-mt-16 bg-[#080b0f] px-6 py-24 md:py-32">
 			<div className="mx-auto max-w-7xl">
@@ -12,55 +55,71 @@ export default function BattlefieldSection() {
 					</h2>
 
 					<p className="mt-6 text-lg leading-8 text-white/60">
-						Two teams fight across a shared battlefield. Three lanes connect the
-						opposing bases, while the jungle creates another path through the
-						center of the map.
+						Two teams fight across Monolith, a shared battlefield. Three lanes
+						connect the opposing bases, while the jungle and the river create
+						paths between them.
 					</p>
 				</div>
 
-				{/* Lanes */}
-				<div className="grid gap-px bg-white/10 md:grid-cols-3">
-					<BattlefieldCard
-						number="01"
-						title="Offlane"
-						description="Hold your lane, create pressure, and fight from the edge of the battlefield."
-					/>
+				<div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-16">
+					{/* Map */}
+					<figure className="mx-auto w-full max-w-[560px]">
+						<MapLayer
+							lit={lit}
+							mapOpacity={active ? 0.75 : 1}
+							sizes="(max-width: 1024px) 90vw, 560px"
+						/>
+						<figcaption className="mt-4 text-center text-[10px] uppercase tracking-[0.3em] text-white/55">
+							Monolith, from the in-game minimap · Bases at the top and bottom
+						</figcaption>
+					</figure>
 
-					<BattlefieldCard
-						number="02"
-						title="Midlane"
-						description="Control the center of the map and influence the battlefield from the middle."
-					/>
+					{/* Lane cards */}
+					<div>
+						<div className="grid gap-px bg-white/10 sm:grid-cols-2">
+							{areas.map(({ area, number, title, description }) => {
+								const isActive = active === area;
 
-					<BattlefieldCard
-						number="03"
-						title="Duo Lane"
-						description="Work together to control your side of the map and pressure the enemy."
-					/>
+								return (
+									<button
+										key={area}
+										type="button"
+										aria-pressed={isActive}
+										onMouseEnter={() => setActive(area)}
+										onMouseLeave={() => setActive(null)}
+										onFocus={() => setActive(area)}
+										onBlur={() => setActive(null)}
+										onClick={() => setActive(isActive ? null : area)}
+										className={`p-7 text-left transition-colors focus-visible:outline focus-visible:outline-1 focus-visible:-outline-offset-1 focus-visible:outline-amber-400 md:p-8 ${
+											isActive ? "bg-[#131a22]" : "bg-[#0b0f14]"
+										}`}
+									>
+										<div className="flex items-center gap-4">
+											<p className="text-sm tracking-[0.3em] text-amber-400">{number}</p>
+											<span
+												className={`h-px bg-amber-400 transition-all duration-300 ${
+													isActive ? "w-10" : "w-0"
+												}`}
+											/>
+										</div>
+
+										<h3 className="mt-4 text-2xl font-semibold uppercase tracking-wide text-white">
+											{title}
+										</h3>
+
+										<p className="mt-4 leading-7 text-white/60">{description}</p>
+									</button>
+								);
+							})}
+						</div>
+
+						<p className="mt-6 text-sm leading-6 text-white/55">
+							The two halves of the map are symmetrical, so each team&apos;s
+							offlane meets the other team&apos;s duo lane.
+						</p>
+					</div>
 				</div>
 			</div>
 		</section>
-	);
-}
-
-function BattlefieldCard({
-	number,
-	title,
-	description,
-}: {
-	number: string;
-	title: string;
-	description: string;
-}) {
-	return (
-		<div className="bg-[#0b0f14] p-8 transition-colors hover:bg-[#10151c] md:p-10">
-			<p className="text-sm tracking-[0.3em] text-amber-400">{number}</p>
-
-			<h3 className="mt-4 text-2xl font-semibold uppercase tracking-wide text-white">
-				{title}
-			</h3>
-
-			<p className="mt-4 leading-7 text-white/50">{description}</p>
-		</div>
 	);
 }

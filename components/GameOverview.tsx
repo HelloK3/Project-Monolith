@@ -1,4 +1,24 @@
+import Image from "next/image";
+import Link from "next/link";
+import type { ReactNode } from "react";
+import ImageFan from "@/components/ImageFan";
+import { cards } from "@/data/cards";
+import { heroes } from "@/data/heroes";
+
+// One hero and one card from each affinity, picked for contrast.
+const fanHeroes = ["aurora", "kwang", "sevarog", "shinbi", "wraith"];
+const fanCards = ["hellfire-engine", "grinning-spectre", "brilliant-fortification", "echodrive", "one-of-the-tribe"];
+
 export default function GameOverview() {
+	const heroImages = fanHeroes.flatMap((slug) => {
+		const hero = heroes.find((h) => h.slug === slug);
+		return hero?.status === "complete" ? [{ src: hero.portrait, alt: "" }] : [];
+	});
+	const cardImages = fanCards.flatMap((slug) => {
+		const card = cards.find((c) => c.slug === slug);
+		return card ? [{ src: card.art, alt: "" }] : [];
+	});
+
 	return (
 		<section className="bg-[#0b0f14] px-6 py-24 md:py-32">
 			<div className="mx-auto max-w-6xl">
@@ -19,52 +39,93 @@ export default function GameOverview() {
 				</div>
 
 				<div className="grid gap-6 md:grid-cols-3">
-					<div className="border border-white/10 bg-white/[0.03] p-8">
-						<p className="mb-3 text-sm uppercase tracking-widest text-amber-400">
-							01
-						</p>
+					<OverviewCard
+						href="/heroes"
+						number="01"
+						title="Heroes"
+						description={`Choose from a roster of ${heroes.length} heroes, each with their own abilities, role and playstyle.`}
+						cta="Browse heroes"
+						visual={
+							<ImageFan
+								images={heroImages}
+								itemClassName="w-[30%] aspect-square"
+								sizes="160px"
+							/>
+						}
+					/>
 
-						<h3 className="text-xl font-semibold uppercase tracking-wide text-white">
-							Heroes
-						</h3>
+					<OverviewCard
+						href="/cards"
+						number="02"
+						title="Strategy"
+						description="Build a deck of cards to shape your hero's power, then make the right calls with your team at the right time."
+						cta="Explore the cards"
+						visual={
+							<ImageFan
+								images={cardImages}
+								itemClassName="w-[26%] aspect-[1/2]"
+								sizes="120px"
+							/>
+						}
+					/>
 
-						<p className="mt-4 leading-7 text-white/50">
-							Choose from a diverse roster of heroes, each with unique abilities
-							and playstyles.
-						</p>
-					</div>
-
-					<div className="border border-white/10 bg-white/[0.03] p-8">
-						<p className="mb-3 text-sm uppercase tracking-widest text-amber-400">
-							02
-						</p>
-
-						<h3 className="text-xl font-semibold uppercase tracking-wide text-white">
-							Strategy
-						</h3>
-
-						<p className="mt-4 leading-7 text-white/50">
-							Work with your team, control the battlefield, and make the right
-							decisions at the right time.
-						</p>
-					</div>
-
-					<div className="border border-white/10 bg-white/[0.03] p-8">
-						<p className="mb-3 text-sm uppercase tracking-widest text-amber-400">
-							03
-						</p>
-
-						<h3 className="text-xl font-semibold uppercase tracking-wide text-white">
-							The Battlefield
-						</h3>
-
-						<p className="mt-4 leading-7 text-white/50">
-							Fight through lanes, defeat enemy structures, secure objectives,
-							and push toward the enemy core.
-						</p>
-					</div>
+					<OverviewCard
+						href="/#battlefield"
+						number="03"
+						title="The Battlefield"
+						description="Fight through lanes, defeat enemy structures, secure objectives, and push toward the enemy core."
+						cta="See the map"
+						visual={
+							<Image
+								src="/images/home/clash.webp"
+								alt=""
+								fill
+								sizes="(max-width: 768px) 100vw, 33vw"
+								className="object-cover object-[30%_center] transition-transform duration-700 ease-out group-hover:scale-105 group-focus-visible:scale-105"
+							/>
+						}
+					/>
 				</div>
 			</div>
 		</section>
+	);
+}
+
+function OverviewCard({
+	href,
+	number,
+	title,
+	description,
+	cta,
+	visual,
+}: {
+	href: string;
+	number: string;
+	title: string;
+	description: string;
+	cta: string;
+	visual: ReactNode;
+}) {
+	return (
+		<Link
+			href={href}
+			className="group flex flex-col border border-white/10 bg-white/[0.03] transition-colors hover:border-amber-400/40 focus-visible:border-amber-400/60 focus-visible:outline-none"
+		>
+			<div className="relative aspect-[16/10] overflow-hidden border-b border-white/10 bg-[radial-gradient(ellipse_at_center,rgb(251_191_36/0.08),transparent_70%)]">
+				{visual}
+			</div>
+
+			<div className="flex flex-1 flex-col p-8">
+				<p className="mb-3 text-sm uppercase tracking-widest text-amber-400">{number}</p>
+
+				<h3 className="text-xl font-semibold uppercase tracking-wide text-white">{title}</h3>
+
+				<p className="mt-4 flex-1 leading-7 text-white/60">{description}</p>
+
+				<p className="mt-6 text-[10px] uppercase tracking-[0.3em] text-white/55 transition-colors group-hover:text-amber-400 group-focus-visible:text-amber-400">
+					{cta} →
+				</p>
+			</div>
+		</Link>
 	);
 }

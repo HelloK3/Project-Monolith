@@ -1,4 +1,4 @@
-import Image from "next/image";
+import AmbientVideo from "@/components/AmbientVideo";
 
 export default function GameplaySection() {
 	return (
@@ -27,18 +27,23 @@ export default function GameplaySection() {
 					</p>
 				</div>
 
-				{/* Environment art */}
-				<div className="relative aspect-video overflow-hidden border border-white/10 bg-white/[0.03]">
-					<Image
-						src="/images/hero/monolith-hero-image.jpg"
-						alt="A moss-covered ruin in the Monolith jungle, lit by a glowing amber crystal"
-						fill
-						className="object-cover object-[40%_center]"
-						sizes="(max-width: 768px) 100vw, 50vw"
-					/>
+				{/* Gameplay: a loop of ultimate abilities cut from the hero clips */}
+				<figure>
+					<div className="relative aspect-video overflow-hidden border border-white/10 bg-white/[0.03]">
+						<AmbientVideo
+							src="/videos/gameplay.webm"
+							poster="/videos/gameplay.jpg"
+							lazy
+							className="absolute inset-0 h-full w-full object-cover"
+						/>
 
-					<div className="absolute bottom-0 left-0 h-px w-1/3 bg-amber-400" />
-				</div>
+						<div className="absolute bottom-0 left-0 h-px w-1/3 bg-amber-400" />
+					</div>
+
+					<figcaption className="mt-4 text-[10px] uppercase tracking-[0.3em] text-white/55">
+						In-game footage · Ultimates from Kwang, Riktor, Shinbi, Sevarog, Wraith, Narbash, Gideon and Twinblast
+					</figcaption>
+				</figure>
 			</div>
 		</section>
 	);
