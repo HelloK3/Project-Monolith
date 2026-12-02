@@ -143,6 +143,13 @@ export default async function CardPage({ params }: CardPageProps) {
 							<p className="mt-6 max-w-xl text-xs leading-6 text-white/55">
 								Ranges show how an effect scales across the game&apos;s 20 value steps.
 							</p>
+
+							<Link
+								href={`/deck?affinities=${card.affinity}&cards=${card.slug}`}
+								className="mt-8 inline-flex bg-gold-400 px-7 py-4 text-xs font-semibold uppercase tracking-[0.3em] text-black transition-colors hover:bg-gold-300"
+							>
+								Build a deck with this card
+							</Link>
 						</div>
 					</div>
 				</div>

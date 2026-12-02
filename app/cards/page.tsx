@@ -140,6 +140,13 @@ export default async function CardsPage({ searchParams }: CardsPageProps) {
 							The diamonds in a card&apos;s corner are its cost: the attribute
 							points a hero needs before the card can go in their deck.
 						</p>
+
+						<Link
+							href="/deck"
+							className="mt-8 inline-flex bg-gold-400 px-7 py-4 text-xs font-semibold uppercase tracking-[0.3em] text-black transition-colors hover:bg-gold-300"
+						>
+							Open the deck builder
+						</Link>
 					</div>
 
 					{/* A hand of cards */}

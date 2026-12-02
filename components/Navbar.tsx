@@ -8,6 +8,7 @@ const navLinks = [
 	{ href: "/", label: "Home" },
 	{ href: "/heroes", label: "Heroes" },
 	{ href: "/cards", label: "Cards" },
+	{ href: "/deck", label: "Deck Builder" },
 ];
 
 export default function Navbar() {
@@ -75,7 +76,7 @@ export default function Navbar() {
 				{/* Logo */}
 				<Link
 					href="/"
-					className="text-xl font-bold tracking-[0.3em] text-white transition-colors hover:text-amber-400"
+					className="text-xl font-bold tracking-[0.3em] text-white transition-colors hover:text-gold-400"
 				>
 					MONOLITH
 				</Link>
@@ -101,7 +102,7 @@ export default function Navbar() {
 					aria-expanded={menuOpen}
 					aria-controls="mobile-menu"
 					onClick={() => setMenuOpen(!menuOpen)}
-					className="-mr-2 flex flex-col gap-1.5 p-2 focus-visible:outline focus-visible:outline-1 focus-visible:outline-amber-400 md:hidden"
+					className="-mr-2 flex flex-col gap-1.5 p-2 focus-visible:outline focus-visible:outline-1 focus-visible:outline-gold-400 md:hidden"
 				>
 					<span className="block h-px w-6 bg-white" />
 					<span className="block h-px w-6 bg-white" />
@@ -146,8 +147,8 @@ function NavLink({
 		<Link
 			href={href}
 			aria-current={isActive ? "page" : undefined}
-			className={`text-sm uppercase tracking-wider transition-colors hover:text-amber-400 ${
-				isActive ? "text-amber-400" : "text-white/70"
+			className={`text-sm uppercase tracking-wider transition-colors hover:text-gold-400 ${
+				isActive ? "text-gold-400" : "text-white/70"
 			}`}
 		>
 			{children}
@@ -171,8 +172,8 @@ function MobileNavLink({
 			href={href}
 			onClick={onClick}
 			aria-current={isActive ? "page" : undefined}
-			className={`text-sm uppercase tracking-wider transition-colors hover:text-amber-400 ${
-				isActive ? "text-amber-400" : "text-white/80"
+			className={`text-sm uppercase tracking-wider transition-colors hover:text-gold-400 ${
+				isActive ? "text-gold-400" : "text-white/80"
 			}`}
 		>
 			{children}
