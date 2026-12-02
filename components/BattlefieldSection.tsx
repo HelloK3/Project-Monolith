@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import MapLayer, { type MapArea } from "@/components/MapLayer";
+import MapLayer, { areaColors, type MapArea } from "@/components/MapLayer";
 
 const areas: { area: MapArea; number: string; title: string; description: string }[] = [
 	{
@@ -46,7 +46,7 @@ export default function BattlefieldSection() {
 		<section id="battlefield" className="scroll-mt-16 bg-[#080b0f] px-6 py-24 md:py-32">
 			<div className="mx-auto max-w-7xl">
 				<div className="mx-auto mb-16 max-w-3xl text-center">
-					<p className="mb-4 text-sm uppercase tracking-[0.4em] text-amber-400">
+					<p className="mb-4 text-sm uppercase tracking-[0.4em] text-gold-400">
 						The Battlefield
 					</p>
 
@@ -90,20 +90,24 @@ export default function BattlefieldSection() {
 										onFocus={() => setActive(area)}
 										onBlur={() => setActive(null)}
 										onClick={() => setActive(isActive ? null : area)}
-										className={`p-7 text-left transition-colors focus-visible:outline focus-visible:outline-1 focus-visible:-outline-offset-1 focus-visible:outline-amber-400 md:p-8 ${
+										className={`p-7 text-left transition-colors focus-visible:outline focus-visible:outline-1 focus-visible:-outline-offset-1 focus-visible:outline-gold-400 md:p-8 ${
 											isActive ? "bg-[#131a22]" : "bg-[#0b0f14]"
 										}`}
 									>
 										<div className="flex items-center gap-4">
-											<p className="text-sm tracking-[0.3em] text-amber-400">{number}</p>
+											<p className="flex items-center gap-3 text-sm tracking-[0.3em]" style={{ color: areaColors[area] }}>
+												<span aria-hidden="true" className="size-2 rotate-45" style={{ backgroundColor: areaColors[area] }} />
+												{number}
+											</p>
 											<span
-												className={`h-px bg-amber-400 transition-all duration-300 ${
+												style={{ backgroundColor: areaColors[area] }}
+												className={`h-px transition-all duration-300 ${
 													isActive ? "w-10" : "w-0"
 												}`}
 											/>
 										</div>
 
-										<h3 className="mt-4 text-2xl font-semibold uppercase tracking-wide text-white">
+										<h3 className="mt-4 text-3xl font-semibold uppercase tracking-wide text-white">
 											{title}
 										</h3>
 

@@ -70,7 +70,7 @@ export default function AbilityShowcase({ abilities }: AbilityShowcaseProps) {
 							tabIndex={isActive ? 0 : -1}
 							onClick={() => setActiveIndex(index)}
 							onKeyDown={handleKeyDown}
-							className={`group relative flex min-w-0 flex-col items-center border-r border-white/10 px-1 py-4 text-center transition-all duration-200 last:border-r-0 focus-visible:outline focus-visible:outline-1 focus-visible:-outline-offset-1 focus-visible:outline-amber-400 sm:items-start sm:px-5 sm:py-6 sm:text-left ${
+							className={`group relative flex min-w-0 flex-col items-center border-r border-white/10 px-1 py-4 text-center transition-all duration-200 last:border-r-0 focus-visible:outline focus-visible:outline-1 focus-visible:-outline-offset-1 focus-visible:outline-gold-400 sm:items-start sm:px-5 sm:py-6 sm:text-left ${
 								isActive
 									? "bg-white/[0.045]"
 									: "bg-transparent hover:bg-white/[0.025]"
@@ -78,7 +78,7 @@ export default function AbilityShowcase({ abilities }: AbilityShowcaseProps) {
 						>
 							{/* Active indicator */}
 							<div
-								className={`absolute bottom-0 left-0 h-px bg-amber-400 transition-all duration-300 ${
+								className={`absolute bottom-0 left-0 h-px bg-gold-400 transition-all duration-300 ${
 									isActive ? "w-full" : "w-0 group-hover:w-1/3"
 								}`}
 							/>
@@ -87,7 +87,7 @@ export default function AbilityShowcase({ abilities }: AbilityShowcaseProps) {
 							<div
 								className={`mb-3 flex h-10 w-10 items-center justify-center overflow-hidden border transition-all duration-200 sm:mb-4 sm:h-12 sm:w-12 ${
 									isActive
-										? "border-amber-400/50 bg-black shadow-[0_0_20px_rgba(245,158,11,0.08)]"
+										? "border-gold-400/50 bg-black shadow-[0_0_20px_rgba(245,158,11,0.08)]"
 										: "border-white/10 bg-black/40 group-hover:border-white/20"
 								}`}
 							>
@@ -108,7 +108,7 @@ export default function AbilityShowcase({ abilities }: AbilityShowcaseProps) {
 							<p
 								className={`text-[10px] uppercase tracking-[0.3em] transition-colors ${
 									isActive
-										? "text-amber-400"
+										? "text-gold-400"
 										: "text-white/55 group-hover:text-white/75"
 								}`}
 							>
@@ -168,7 +168,7 @@ export default function AbilityShowcase({ abilities }: AbilityShowcaseProps) {
 				<div className="flex flex-col justify-center">
 					{/* Ability type */}
 					<div className="flex flex-wrap items-center gap-4">
-						<p className="text-xs uppercase tracking-[0.3em] text-amber-400">
+						<p className="text-xs uppercase tracking-[0.3em] text-gold-400">
 							{activeAbility.label}
 						</p>
 
@@ -180,7 +180,7 @@ export default function AbilityShowcase({ abilities }: AbilityShowcaseProps) {
 					</div>
 
 					{/* Ability name */}
-					<h3 className="mt-5 text-3xl font-bold uppercase tracking-tight md:text-5xl">
+					<h3 className="mt-5 font-display text-4xl font-bold uppercase tracking-wide md:text-6xl">
 						{activeAbility.name}
 					</h3>
 

@@ -1,4 +1,6 @@
+import Glyph from "@/components/Glyph";
 import type { CompleteHero } from "@/data/heroes";
+import { statIcon } from "@/data/ui-icons";
 
 type HeroStatsProps = {
 	hero: CompleteHero;
@@ -66,7 +68,7 @@ function RatingBar({ value }: { value: number }) {
 					<div
 						key={index}
 						className={`h-1 flex-1 ${
-							index < value ? "bg-amber-400" : "bg-white/10"
+							index < value ? "bg-gold-400" : "bg-white/10"
 						}`}
 					/>
 				))}
@@ -92,7 +94,7 @@ export default function HeroStats({ hero }: HeroStatsProps) {
 							Combat Profile
 						</p>
 
-						<h3 className="mt-3 text-xl font-semibold uppercase tracking-wide text-white">
+						<h3 className="mt-3 text-2xl font-semibold uppercase tracking-wide text-white">
 							How They Fight
 						</h3>
 					</div>
@@ -101,7 +103,8 @@ export default function HeroStats({ hero }: HeroStatsProps) {
 						{combatRatings.map((rating) => (
 							<div key={rating.value}>
 								<div className="mb-3">
-									<p className="text-xs font-medium uppercase tracking-[0.2em] text-white/55">
+									<p className="flex items-center gap-2.5 text-xs font-medium uppercase tracking-[0.2em] text-white/55">
+										<Glyph src={statIcon(rating.label)!} className="size-4 text-gold-400" />
 										{rating.label}
 									</p>
 								</div>
@@ -119,7 +122,7 @@ export default function HeroStats({ hero }: HeroStatsProps) {
 							Base Statistics
 						</p>
 
-						<h3 className="mt-3 text-xl font-semibold uppercase tracking-wide text-white">
+						<h3 className="mt-3 text-2xl font-semibold uppercase tracking-wide text-white">
 							Core Numbers
 						</h3>
 					</div>
@@ -134,7 +137,8 @@ export default function HeroStats({ hero }: HeroStatsProps) {
 									{stat.label}
 								</p>
 
-								<p className="mt-3 text-sm font-semibold text-white/85 sm:text-base">
+								<p className="mt-3 flex items-center gap-2.5 text-sm font-semibold text-white/85 sm:text-base">
+									<Glyph src={statIcon(stat.label)!} className="size-4 text-white/45" />
 									{stats[stat.value]}
 								</p>
 							</div>

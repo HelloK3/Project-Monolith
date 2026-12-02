@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import CardTile from "@/components/CardTile";
+import GameCard from "@/components/GameCard";
+import Glyph from "@/components/Glyph";
+import { Fan } from "@/components/ImageFan";
 import { cards } from "@/data/cards";
 import {
 	affinities,
@@ -12,6 +16,18 @@ import {
 	type AffinitySlug,
 	type RaritySlug,
 } from "@/data/card-types";
+import { affinityIcon, attributeIcon } from "@/data/ui-icons";
+
+// One card from each affinity for the hand in the header, mixing rare and epic frames.
+const handSlugs = ["grinning-spectre", "pack-leader", "hellfire-engine", "arcane-dancer", "brilliant-fortification"];
+
+// What the colored diamonds in a card's corner mean. Spending points in an
+// attribute raises it, and a card can only go in a deck once its costs are met.
+const attributes = [
+	{ name: "Agility", color: "#e8954a", raises: "Attack speed and basic armor" },
+	{ name: "Vitality", color: "#5fd07a", raises: "Health and health regen" },
+	{ name: "Intellect", color: "#b07af0", raises: "Mana and mana regen" },
+];
 
 export const metadata: Metadata = {
 	title: "Cards",
@@ -48,28 +64,32 @@ export default async function CardsPage({ searchParams }: CardsPageProps) {
 			(!active.rarity || card.rarity === active.rarity),
 	);
 
+	const hand = handSlugs.flatMap((slug) => cards.filter((card) => card.slug === slug));
+
 	const filterGroups = [
 		{
 			label: "Filter cards by affinity",
 			options: [
-				{ label: "All", href: cardsHref({ ...active, affinity: null }), isActive: !active.affinity, color: undefined },
+				{ label: "All", href: cardsHref({ ...active, affinity: null }), isActive: !active.affinity, color: undefined, icon: undefined },
 				...affinities.map((affinity) => ({
 					label: affinity.name,
 					href: cardsHref({ ...active, affinity: affinity.slug }),
 					isActive: active.affinity === affinity.slug,
 					color: affinity.color,
+					icon: affinityIcon(affinity.slug),
 				})),
 			],
 		},
 		{
 			label: "Filter cards by rarity",
 			options: [
-				{ label: "Any rarity", href: cardsHref({ ...active, rarity: null }), isActive: !active.rarity, color: undefined },
+				{ label: "Any rarity", href: cardsHref({ ...active, rarity: null }), isActive: !active.rarity, color: undefined, icon: undefined },
 				...rarities.map((rarity) => ({
 					label: rarity.name,
 					href: cardsHref({ ...active, rarity: rarity.slug }),
 					isActive: active.rarity === rarity.slug,
 					color: undefined,
+					icon: undefined,
 				})),
 			],
 		},
@@ -83,21 +103,56 @@ export default async function CardsPage({ searchParams }: CardsPageProps) {
 	return (
 		<main className="min-h-screen bg-[#080b0f] text-white">
 			{/* Header */}
-			<section className="border-b border-white/10 px-6 pb-20 pt-32 md:px-12 md:pb-28 md:pt-40">
-				<div className="mx-auto max-w-7xl">
-					<p className="mb-5 text-sm uppercase tracking-[0.4em] text-amber-400">
-						The Cards
-					</p>
+			<section className="relative overflow-hidden border-b border-white/10 px-6 pb-20 pt-32 md:px-12 md:pb-24 md:pt-40">
+				<div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_75%_60%,rgb(212_178_95/0.09),transparent_60%)]" />
 
-					<h1 className="max-w-4xl text-5xl font-bold uppercase tracking-tight md:text-7xl">
-						Build your deck.
-					</h1>
+				<div className="relative mx-auto grid max-w-7xl items-center gap-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,480px)]">
+					<div>
+						<p className="mb-5 text-sm uppercase tracking-[0.4em] text-gold-400">
+							The Cards
+						</p>
 
-					<p className="mt-8 max-w-2xl text-lg leading-8 text-white/50">
-						Every card from Paragon v45&apos;s card system, with its affinity,
-						rarity, attribute costs, stats and effects, taken from the game
-						files.
-					</p>
+						<h1 className="max-w-4xl text-6xl font-bold uppercase tracking-wide md:text-8xl">
+							Build your deck.
+						</h1>
+
+						<p className="mt-8 max-w-2xl text-lg leading-8 text-white/50">
+							Every card from Paragon v45&apos;s card system, with its affinity,
+							rarity, attribute costs, stats and effects, taken from the game
+							files and drawn in the game&apos;s own card frames.
+						</p>
+
+						{/* Attribute key */}
+						<dl className="mt-10 grid max-w-2xl gap-px border border-white/10 bg-white/10 sm:grid-cols-3">
+							{attributes.map((attribute) => (
+								<div key={attribute.name} className="flex items-center gap-4 bg-[#0b0f14] p-4">
+									<Image src={attributeIcon(attribute.name)!} alt="" width={36} height={36} className="size-9" />
+									<div>
+										<dt className="text-xs font-semibold uppercase tracking-[0.25em]" style={{ color: attribute.color }}>
+											{attribute.name}
+										</dt>
+										<dd className="mt-1 text-xs leading-5 text-white/55">{attribute.raises}</dd>
+									</div>
+								</div>
+							))}
+						</dl>
+						<p className="mt-3 max-w-2xl text-xs leading-5 text-white/55">
+							The diamonds in a card&apos;s corner are its cost: the attribute
+							points a hero needs before the card can go in their deck.
+						</p>
+					</div>
+
+					{/* A hand of cards */}
+					<div className="relative mx-auto hidden aspect-[6/5] w-full max-w-[480px] sm:block">
+						<Fan
+							spread="always"
+							itemClassName="w-[28%]"
+							items={hand.map((card) => ({
+								key: card.slug,
+								content: <GameCard card={card} sizes="160px" priority className="drop-shadow-[0_16px_24px_rgb(0_0_0/0.7)]" />,
+							}))}
+						/>
+					</div>
 				</div>
 			</section>
 
@@ -129,16 +184,12 @@ export default async function CardsPage({ searchParams }: CardsPageProps) {
 											aria-current={option.isActive ? "page" : undefined}
 											className={`flex items-center gap-2 border px-3 py-2 text-xs uppercase tracking-widest transition-colors ${
 												option.isActive
-													? "border-amber-400/60 bg-amber-400/10 text-amber-400"
-													: "border-white/10 text-white/50 hover:border-amber-400/50 hover:text-amber-400"
+													? "border-gold-400/60 bg-gold-400/10 text-gold-400"
+													: "border-white/10 text-white/50 hover:border-gold-400/50 hover:text-gold-400"
 											}`}
 										>
-											{option.color && (
-												<span
-													aria-hidden="true"
-													className="h-2 w-2 rounded-full"
-													style={{ backgroundColor: option.color }}
-												/>
+											{option.icon && (
+												<Glyph src={option.icon} className="size-4" style={{ color: option.color }} />
 											)}
 											{option.label}
 										</Link>
@@ -149,7 +200,7 @@ export default async function CardsPage({ searchParams }: CardsPageProps) {
 					</div>
 
 					{visibleCards.length > 0 ? (
-						<div className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6">
+						<div className="grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 xl:gap-x-5">
 							{visibleCards.map((card) => (
 								<CardTile key={card.slug} card={card} />
 							))}
@@ -163,7 +214,7 @@ export default async function CardsPage({ searchParams }: CardsPageProps) {
 							<Link
 								href="/cards"
 								scroll={false}
-								className="mt-6 inline-flex text-xs uppercase tracking-[0.3em] text-amber-400 transition-colors hover:text-amber-300"
+								className="mt-6 inline-flex text-xs uppercase tracking-[0.3em] text-gold-400 transition-colors hover:text-gold-300"
 							>
 								Show all cards →
 							</Link>

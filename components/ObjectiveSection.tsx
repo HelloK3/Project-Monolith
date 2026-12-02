@@ -45,7 +45,7 @@ export default function ObjectiveSection() {
 		<section id="objectives" className="scroll-mt-16 relative overflow-hidden bg-[#0b0f14] px-6 py-24 md:py-32">
 			<div className="mx-auto max-w-7xl">
 				<div className="mb-16 max-w-3xl">
-					<p className="mb-4 text-sm uppercase tracking-[0.4em] text-amber-400">
+					<p className="mb-4 text-sm uppercase tracking-[0.4em] text-gold-400">
 						The Objective
 					</p>
 
@@ -65,7 +65,7 @@ export default function ObjectiveSection() {
 							<div className="relative aspect-[4/3] overflow-hidden border border-white/10 bg-[#080b0f] md:aspect-square">
 								{objective.visual}
 
-								<span className="absolute left-3 top-3 border border-amber-400/40 bg-black/60 px-2 py-1 text-xs tracking-[0.2em] text-amber-400">
+								<span className="absolute left-3 top-3 border border-gold-400/40 bg-black/60 px-2 py-1 text-xs tracking-[0.2em] text-gold-400">
 									{objective.number}
 								</span>
 							</div>
@@ -74,13 +74,13 @@ export default function ObjectiveSection() {
 							{index < objectives.length - 1 && (
 								<span
 									aria-hidden="true"
-									className="absolute -right-5 top-1/3 z-10 hidden text-amber-400/70 md:block"
+									className="absolute -right-5 top-1/3 z-10 hidden text-gold-400/70 md:block"
 								>
 									›
 								</span>
 							)}
 
-							<h3 className="mt-6 text-2xl font-semibold uppercase tracking-wide text-white">
+							<h3 className="mt-6 text-3xl font-semibold uppercase tracking-wide text-white">
 								{objective.title}
 							</h3>
 
@@ -114,7 +114,7 @@ export default function ObjectiveSection() {
 
 					{/* Shade so the text reads over the art */}
 					<div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-black/10" />
-					<div className="pointer-events-none absolute inset-y-0 left-1/2 w-px bg-amber-400/60" />
+					<div className="pointer-events-none absolute inset-y-0 left-1/2 w-px bg-gold-400/60" />
 
 					<span className="absolute left-4 top-4 text-[10px] uppercase tracking-[0.35em] text-white/80 md:left-6 md:top-6">
 						Dawn
@@ -124,7 +124,7 @@ export default function ObjectiveSection() {
 					</span>
 
 					<div className="absolute inset-x-0 bottom-0 p-6 md:p-12">
-						<p className="text-sm uppercase tracking-[0.3em] text-amber-400">The Goal</p>
+						<p className="text-sm uppercase tracking-[0.3em] text-gold-400">The Goal</p>
 
 						<h3 className="mt-3 text-3xl font-bold uppercase tracking-wide text-white md:text-5xl">
 							Destroy the Core

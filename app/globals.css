@@ -12,10 +12,145 @@
 	--color-foreground: var(--foreground);
 	--font-sans: var(--font-geist-sans);
 	--font-mono: var(--font-geist-mono);
+	--font-display: var(--font-barlow-condensed);
+
+	/* Paragon's gold: the muted, slightly green gold of the game's UI and website. */
+	--color-gold-300: #e8d49a;
+	--color-gold-400: #d4b25f;
+	--color-gold-500: #a88a43;
 }
 
 body {
 	background: var(--background);
 	color: var(--foreground);
 	font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Every large heading uses the condensed display face. */
+h1,
+h3,
+h2 {
+	font-family: var(--font-display), var(--font-sans), sans-serif;
+}
+
+@keyframes fade-in {
+	from {
+		opacity: 0;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 1ms !important;
+		transition-duration: 1ms !important;
+	}
+}
+
+/*
+ * Card tilt and shine (components/TiltCard.tsx and GameCard's `shine`).
+ * TiltCard eases --rx/--ry (the tilt) and --mx/--my (where the light is)
+ * toward the mouse every frame. Registering the variables with @property
+ * gives them types and resting values, and lets --shine fade.
+ */
+@property --rx {
+	syntax: "<angle>";
+	inherits: true;
+	initial-value: 0deg;
+}
+
+@property --ry {
+	syntax: "<angle>";
+	inherits: true;
+	initial-value: 0deg;
+}
+
+@property --mx {
+	syntax: "<percentage>";
+	inherits: true;
+	initial-value: 50%;
+}
+
+@property --my {
+	syntax: "<percentage>";
+	inherits: true;
+	initial-value: 30%;
+}
+
+@property --shine {
+	syntax: "<number>";
+	inherits: true;
+	initial-value: 0;
+}
+
+.card-tilt {
+	transform: rotateX(var(--rx)) rotateY(var(--ry));
+	/* The tilt and light are eased in JavaScript; CSS only fades the shine and lift. */
+	transition:
+		--shine 450ms ease-out,
+		scale 450ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.card-tilt[data-active] {
+	--shine: 1;
+	scale: 1.02;
+}
+
+/* Give the card its own GPU layer only while it's moving. */
+.card-tilt[data-moving] {
+	will-change: transform;
+}
+
+/* Soft white highlight where the light hits. */
+.card-glare {
+	background: radial-gradient(circle at var(--mx) var(--my), rgb(255 255 255 / 0.32), transparent 50%);
+	mix-blend-mode: overlay;
+	opacity: var(--shine);
+}
+
+/*
+ * Holographic foil: diagonal rainbow bands that slide as the light moves,
+ * strongest around the pointer. --holo is set per rarity, so epic cards
+ * shimmer more than common ones.
+ */
+.card-holo {
+	background: repeating-linear-gradient(
+		115deg,
+		#ff7a7a 0%,
+		#ffd27a 6%,
+		#8affb0 12%,
+		#7ad8ff 18%,
+		#b98aff 24%,
+		#ff7a7a 30%
+	);
+	background-size: 260% 260%;
+	background-position: var(--mx) var(--my);
+	mix-blend-mode: color-dodge;
+	opacity: calc(var(--shine) * var(--holo));
+	mask-image: radial-gradient(circle at var(--mx) var(--my), black 10%, transparent 70%);
+}
+
+/* A slow glint across the card every few seconds while it's at rest. */
+.card-glint {
+	background: linear-gradient(105deg, transparent 40%, rgb(255 255 255 / 0.22) 50%, transparent 60%);
+	background-size: 250% 100%;
+	background-position: 150% 0;
+	opacity: calc(1 - var(--shine));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.card-glint {
+		animation: card-glint 7s ease-in-out 1.5s infinite;
+	}
+}
+
+@keyframes card-glint {
+	0% {
+		background-position: 150% 0;
+	}
+	18%,
+	100% {
+		background-position: -50% 0;
+	}
 }

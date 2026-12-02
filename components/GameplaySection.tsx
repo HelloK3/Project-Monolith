@@ -6,7 +6,7 @@ export default function GameplaySection() {
 			<div className="mx-auto grid max-w-7xl items-center gap-16 md:grid-cols-2">
 				{/* Text */}
 				<div>
-					<p className="mb-4 text-sm uppercase tracking-[0.4em] text-amber-400">
+					<p className="mb-4 text-sm uppercase tracking-[0.4em] text-gold-400">
 						The Perspective
 					</p>
 
@@ -37,7 +37,7 @@ export default function GameplaySection() {
 							className="absolute inset-0 h-full w-full object-cover"
 						/>
 
-						<div className="absolute bottom-0 left-0 h-px w-1/3 bg-amber-400" />
+						<div className="absolute bottom-0 left-0 h-px w-1/3 bg-gold-400" />
 					</div>
 
 					<figcaption className="mt-4 text-[10px] uppercase tracking-[0.3em] text-white/55">

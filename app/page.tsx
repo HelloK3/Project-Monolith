@@ -4,11 +4,13 @@ import BattlefieldSection from "@/components/BattlefieldSection";
 import GameOverview from "@/components/GameOverview";
 import GameplaySection from "@/components/GameplaySection";
 import HeroSection from "@/components/HeroSection";
+import SectionNav from "@/components/SectionNav";
 
 export default function Home() {
 	return (
 		<main>
 			<HeroSection />
+			<SectionNav />
 			<GameOverview />
 			<GameplaySection />
 			<BattlefieldSection />

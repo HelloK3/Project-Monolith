@@ -11,7 +11,7 @@ export const cards: Card[] = [
 		"starter": true,
 		"costs": [
 			{
-				"label": "Dexterity",
+				"label": "Agility",
 				"amount": 2
 			},
 			{
@@ -254,7 +254,7 @@ export const cards: Card[] = [
 				"amount": 10
 			},
 			{
-				"label": "Dexterity",
+				"label": "Agility",
 				"amount": 3
 			}
 		],
@@ -351,7 +351,7 @@ export const cards: Card[] = [
 		"starter": true,
 		"costs": [
 			{
-				"label": "Dexterity",
+				"label": "Agility",
 				"amount": 2
 			},
 			{
@@ -545,7 +545,7 @@ export const cards: Card[] = [
 				"amount": 2
 			},
 			{
-				"label": "Dexterity",
+				"label": "Agility",
 				"amount": 6
 			}
 		],
@@ -597,7 +597,7 @@ export const cards: Card[] = [
 		"starter": false,
 		"costs": [
 			{
-				"label": "Dexterity",
+				"label": "Agility",
 				"amount": 5
 			},
 			{
@@ -661,7 +661,7 @@ export const cards: Card[] = [
 		"starter": true,
 		"costs": [
 			{
-				"label": "Dexterity",
+				"label": "Agility",
 				"amount": 1
 			}
 		],
@@ -855,7 +855,7 @@ export const cards: Card[] = [
 		"starter": true,
 		"costs": [
 			{
-				"label": "Dexterity",
+				"label": "Agility",
 				"amount": 5
 			}
 		],
@@ -891,7 +891,7 @@ export const cards: Card[] = [
 		"starter": true,
 		"costs": [
 			{
-				"label": "Dexterity",
+				"label": "Agility",
 				"amount": 8
 			}
 		],
@@ -1114,7 +1114,7 @@ export const cards: Card[] = [
 				"amount": 4
 			},
 			{
-				"label": "Dexterity",
+				"label": "Agility",
 				"amount": 4
 			}
 		],
@@ -1210,7 +1210,7 @@ export const cards: Card[] = [
 				"amount": 8
 			},
 			{
-				"label": "Dexterity",
+				"label": "Agility",
 				"amount": 4
 			}
 		],
@@ -1340,7 +1340,7 @@ export const cards: Card[] = [
 		"starter": true,
 		"costs": [
 			{
-				"label": "Dexterity",
+				"label": "Agility",
 				"amount": 1
 			}
 		],
@@ -1383,7 +1383,7 @@ export const cards: Card[] = [
 		"starter": true,
 		"costs": [
 			{
-				"label": "Dexterity",
+				"label": "Agility",
 				"amount": 7
 			}
 		],
@@ -1615,7 +1615,7 @@ export const cards: Card[] = [
 		"starter": true,
 		"costs": [
 			{
-				"label": "Dexterity",
+				"label": "Agility",
 				"amount": 3
 			}
 		],
@@ -1671,7 +1671,7 @@ export const cards: Card[] = [
 		"starter": false,
 		"costs": [
 			{
-				"label": "Dexterity",
+				"label": "Agility",
 				"amount": 1
 			}
 		],
@@ -1766,7 +1766,7 @@ export const cards: Card[] = [
 				"amount": 3
 			},
 			{
-				"label": "Dexterity",
+				"label": "Agility",
 				"amount": 5
 			},
 			{
@@ -1878,7 +1878,7 @@ export const cards: Card[] = [
 		"starter": false,
 		"costs": [
 			{
-				"label": "Dexterity",
+				"label": "Agility",
 				"amount": 7
 			}
 		],
@@ -1961,7 +1961,7 @@ export const cards: Card[] = [
 				"amount": 1
 			},
 			{
-				"label": "Dexterity",
+				"label": "Agility",
 				"amount": 1
 			}
 		],
@@ -2079,7 +2079,7 @@ export const cards: Card[] = [
 				"amount": 3
 			},
 			{
-				"label": "Dexterity",
+				"label": "Agility",
 				"amount": 3
 			}
 		],
@@ -2157,7 +2157,7 @@ export const cards: Card[] = [
 				"amount": 8
 			},
 			{
-				"label": "Dexterity",
+				"label": "Agility",
 				"amount": 4
 			}
 		],
@@ -2253,7 +2253,7 @@ export const cards: Card[] = [
 				"amount": 2
 			},
 			{
-				"label": "Dexterity",
+				"label": "Agility",
 				"amount": 4
 			}
 		],
@@ -2369,7 +2369,7 @@ export const cards: Card[] = [
 				"amount": 5
 			},
 			{
-				"label": "Dexterity",
+				"label": "Agility",
 				"amount": 2
 			}
 		],
@@ -2417,7 +2417,7 @@ export const cards: Card[] = [
 				"amount": 2
 			},
 			{
-				"label": "Dexterity",
+				"label": "Agility",
 				"amount": 6
 			}
 		],
@@ -2475,7 +2475,7 @@ export const cards: Card[] = [
 				"amount": 7
 			},
 			{
-				"label": "Dexterity",
+				"label": "Agility",
 				"amount": 3
 			}
 		],
@@ -2734,7 +2734,7 @@ export const cards: Card[] = [
 				"amount": 10
 			},
 			{
-				"label": "Dexterity",
+				"label": "Agility",
 				"amount": 3
 			}
 		],
@@ -2834,7 +2834,7 @@ export const cards: Card[] = [
 		"starter": true,
 		"costs": [
 			{
-				"label": "Dexterity",
+				"label": "Agility",
 				"amount": 13
 			}
 		],
@@ -2899,7 +2899,7 @@ export const cards: Card[] = [
 				"amount": 1
 			},
 			{
-				"label": "Dexterity",
+				"label": "Agility",
 				"amount": 1
 			}
 		],
@@ -3386,7 +3386,7 @@ export const cards: Card[] = [
 		"starter": true,
 		"costs": [
 			{
-				"label": "Dexterity",
+				"label": "Agility",
 				"amount": 3
 			}
 		],
@@ -3438,7 +3438,7 @@ export const cards: Card[] = [
 				"amount": 7
 			},
 			{
-				"label": "Dexterity",
+				"label": "Agility",
 				"amount": 2
 			}
 		],
@@ -3508,7 +3508,7 @@ export const cards: Card[] = [
 		"starter": false,
 		"costs": [
 			{
-				"label": "Dexterity",
+				"label": "Agility",
 				"amount": 8
 			},
 			{
@@ -3751,7 +3751,7 @@ export const cards: Card[] = [
 				"amount": 4
 			},
 			{
-				"label": "Dexterity",
+				"label": "Agility",
 				"amount": 8
 			}
 		],
@@ -3871,7 +3871,7 @@ export const cards: Card[] = [
 		"starter": true,
 		"costs": [
 			{
-				"label": "Dexterity",
+				"label": "Agility",
 				"amount": 13
 			}
 		],
@@ -3923,7 +3923,7 @@ export const cards: Card[] = [
 		"starter": false,
 		"costs": [
 			{
-				"label": "Dexterity",
+				"label": "Agility",
 				"amount": 2
 			},
 			{
@@ -4039,7 +4039,7 @@ export const cards: Card[] = [
 		"starter": true,
 		"costs": [
 			{
-				"label": "Dexterity",
+				"label": "Agility",
 				"amount": 7
 			}
 		],
@@ -4165,7 +4165,7 @@ export const cards: Card[] = [
 				"amount": 5
 			},
 			{
-				"label": "Dexterity",
+				"label": "Agility",
 				"amount": 3
 			}
 		],
@@ -4227,7 +4227,7 @@ export const cards: Card[] = [
 				"amount": 6
 			},
 			{
-				"label": "Dexterity",
+				"label": "Agility",
 				"amount": 7
 			}
 		],
@@ -4566,7 +4566,7 @@ export const cards: Card[] = [
 				"amount": 4
 			},
 			{
-				"label": "Dexterity",
+				"label": "Agility",
 				"amount": 4
 			}
 		],
@@ -4626,7 +4626,7 @@ export const cards: Card[] = [
 		"starter": false,
 		"costs": [
 			{
-				"label": "Dexterity",
+				"label": "Agility",
 				"amount": 7
 			}
 		],
@@ -4900,7 +4900,7 @@ export const cards: Card[] = [
 				"amount": 2
 			},
 			{
-				"label": "Dexterity",
+				"label": "Agility",
 				"amount": 6
 			}
 		],
@@ -5008,7 +5008,7 @@ export const cards: Card[] = [
 				"amount": 2
 			},
 			{
-				"label": "Dexterity",
+				"label": "Agility",
 				"amount": 4
 			}
 		],
@@ -5076,7 +5076,7 @@ export const cards: Card[] = [
 		"starter": false,
 		"costs": [
 			{
-				"label": "Dexterity",
+				"label": "Agility",
 				"amount": 1
 			},
 			{
@@ -5413,7 +5413,7 @@ export const cards: Card[] = [
 				"amount": 6
 			},
 			{
-				"label": "Dexterity",
+				"label": "Agility",
 				"amount": 2
 			}
 		],
@@ -5469,7 +5469,7 @@ export const cards: Card[] = [
 				"amount": 9
 			},
 			{
-				"label": "Dexterity",
+				"label": "Agility",
 				"amount": 3
 			}
 		],
@@ -5809,7 +5809,7 @@ export const cards: Card[] = [
 				"amount": 3
 			},
 			{
-				"label": "Dexterity",
+				"label": "Agility",
 				"amount": 10
 			}
 		],
@@ -5893,7 +5893,7 @@ export const cards: Card[] = [
 				"amount": 8
 			},
 			{
-				"label": "Dexterity",
+				"label": "Agility",
 				"amount": 8
 			},
 			{
@@ -5949,7 +5949,7 @@ export const cards: Card[] = [
 				"amount": 4
 			},
 			{
-				"label": "Dexterity",
+				"label": "Agility",
 				"amount": 8
 			}
 		],

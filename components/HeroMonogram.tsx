@@ -5,7 +5,7 @@ type HeroMonogramProps = {
 
 /**
  * Stand-in artwork for heroes without a portrait yet: the hero's initials
- * set large over a dark radial glow, matching the site's amber accent.
+ * set large over a dark radial glow, matching the site's gold accent.
  */
 export default function HeroMonogram({ name, className = "" }: HeroMonogramProps) {
 	const initials = name

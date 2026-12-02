@@ -48,20 +48,20 @@ export default function PlaceholderHeroProfile({ hero }: { hero: PlaceholderHero
 					<div className="w-full min-w-0 max-w-3xl">
 						<Link
 							href="/heroes"
-							className="mb-12 inline-flex text-xs uppercase tracking-[0.35em] text-white/60 transition-colors hover:text-amber-400"
+							className="mb-12 inline-flex text-xs uppercase tracking-[0.35em] text-white/60 transition-colors hover:text-gold-400"
 						>
 							← Heroes
 						</Link>
 
 						<div className="mb-6 flex items-center gap-4">
-							<span className="h-px w-12 bg-amber-400/80" />
+							<span className="h-px w-12 bg-gold-400/80" />
 
-							<p className="text-xs uppercase tracking-[0.45em] text-amber-400">
+							<p className="text-xs uppercase tracking-[0.45em] text-gold-400">
 								{role.name}
 							</p>
 						</div>
 
-						<h1 className="break-words text-[clamp(2.75rem,13vw,8rem)] font-bold uppercase leading-[0.85] tracking-[-0.04em] text-white">
+						<h1 className="break-words text-[clamp(2.75rem,13vw,8rem)] font-bold uppercase leading-[0.85] tracking-[0.01em] text-white">
 							{hero.name}
 						</h1>
 
@@ -75,11 +75,11 @@ export default function PlaceholderHeroProfile({ hero }: { hero: PlaceholderHero
 			{/* Upcoming sections */}
 			<section className="px-6 py-20 md:px-12 md:py-28">
 				<div className="mx-auto max-w-7xl">
-					<p className="text-xs uppercase tracking-[0.3em] text-amber-400">
+					<p className="text-xs uppercase tracking-[0.3em] text-gold-400">
 						Coming to this page
 					</p>
 
-					<h2 className="mt-5 max-w-3xl text-4xl font-bold uppercase tracking-tight md:text-5xl">
+					<h2 className="mt-5 max-w-3xl text-5xl font-bold uppercase tracking-wide md:text-6xl">
 						{hero.name}&apos;s full profile is being written.
 					</h2>
 
@@ -90,7 +90,7 @@ export default function PlaceholderHeroProfile({ hero }: { hero: PlaceholderHero
 									{section.label}
 								</p>
 
-								<h3 className="mt-3 text-xl font-semibold uppercase tracking-wide text-white">
+								<h3 className="mt-3 text-2xl font-semibold uppercase tracking-wide text-white">
 									{section.title}
 								</h3>
 
@@ -110,11 +110,11 @@ export default function PlaceholderHeroProfile({ hero }: { hero: PlaceholderHero
 
 					<Link
 						href={`/heroes?role=${role.slug}`}
-						className="group mt-12 inline-flex items-center gap-3 border border-white/10 px-5 py-3 text-sm uppercase tracking-[0.15em] text-white/70 transition-all hover:border-amber-400/40 hover:text-white"
+						className="group mt-12 inline-flex items-center gap-3 border border-white/10 px-5 py-3 text-sm uppercase tracking-[0.15em] text-white/70 transition-all hover:border-gold-400/40 hover:text-white"
 					>
 						<span>Browse {role.name} heroes</span>
 
-						<span className="text-amber-400 transition-transform duration-300 group-hover:translate-x-1">
+						<span className="text-gold-400 transition-transform duration-300 group-hover:translate-x-1">
 							→
 						</span>
 					</Link>

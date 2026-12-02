@@ -5,6 +5,14 @@ export type MapArea = "left" | "mid" | "right" | "jungle";
 
 export const mapAreas: MapArea[] = ["left", "mid", "right", "jungle"];
 
+/** One color per area, so each lane reads as its own route on the map. */
+export const areaColors: Record<MapArea, string> = {
+	left: "#e8604f", // Offlane: ember red
+	mid: "#d4b25f", // Mid lane: Paragon gold
+	right: "#4fa3f0", // Duo lane: sky blue
+	jungle: "#5fcf7a", // Jungle: green
+};
+
 type MapLayerProps = {
 	/** Areas to light up, and how strongly (0 to 1). */
 	lit: Partial<Record<MapArea, number>>;
@@ -15,8 +23,8 @@ type MapLayerProps = {
 };
 
 /**
- * The in-game minimap with glowing overlays. Each overlay is a flat amber
- * layer cut to shape by a mask image (built by scripts/home-map-masks.py from
+ * The in-game minimap with glowing overlays. Each overlay is a flat layer in
+ * its area's color, cut to shape by a mask image (built by scripts/home-map-masks.py from
  * the minimap's own colours), so the glow follows the lanes exactly. The
  * drop-shadow sits on a wrapper because a mask also clips its own filter.
  */
@@ -36,12 +44,18 @@ export default function MapLayer({ lit, mapOpacity = 1, sizes, className = "" }:
 				<div
 					key={area}
 					aria-hidden="true"
-					className="absolute inset-0 transition-opacity duration-500 [filter:drop-shadow(0_0_6px_rgb(251_191_36/0.7))]"
-					style={{ opacity: lit[area] ?? 0 }}
+					className="absolute inset-0 transition-opacity duration-500"
+					style={{
+						opacity: lit[area] ?? 0,
+						filter: `drop-shadow(0 0 6px color-mix(in srgb, ${areaColors[area]} 70%, transparent))`,
+					}}
 				>
 					<div
-						className={`absolute inset-0 ${area === "jungle" ? "bg-amber-400/25" : "bg-amber-400"}`}
+						className="absolute inset-0"
 						style={{
+							// The jungle covers a large area, so it's a faint wash rather than a solid fill.
+							backgroundColor:
+								area === "jungle" ? `color-mix(in srgb, ${areaColors.jungle} 28%, transparent)` : areaColors[area],
 							maskImage: `url(/images/home/map-${area}.png)`,
 							WebkitMaskImage: `url(/images/home/map-${area}.png)`,
 							maskSize: "100% 100%",

@@ -17,7 +17,7 @@ export default function Footer() {
 							the community helping bring it back.
 						</p>
 
-						<div className="mt-8 h-px w-12 bg-amber-400" />
+						<div className="mt-8 h-px w-12 bg-gold-400" />
 
 						<p className="mt-4 text-[10px] uppercase tracking-[0.3em] text-white/55">
 							Built for the community. Built for the game.
@@ -26,7 +26,7 @@ export default function Footer() {
 
 					{/* Explore */}
 					<div>
-						<p className="text-[10px] uppercase tracking-[0.3em] text-amber-400">
+						<p className="text-[10px] uppercase tracking-[0.3em] text-gold-400">
 							Explore
 						</p>
 
@@ -71,7 +71,7 @@ export default function Footer() {
 					{/* Community (hidden until there's a real Discord invite to link to) */}
 					{site.discordUrl && (
 						<div>
-							<p className="text-[10px] uppercase tracking-[0.3em] text-amber-400">
+							<p className="text-[10px] uppercase tracking-[0.3em] text-gold-400">
 								Community
 							</p>
 
@@ -80,11 +80,11 @@ export default function Footer() {
 									href={site.discordUrl}
 									target="_blank"
 									rel="noopener noreferrer"
-									className="group inline-flex items-center gap-3 border border-white/10 px-5 py-3 text-sm uppercase tracking-[0.15em] text-white/70 transition-all hover:border-amber-400/40 hover:text-white"
+									className="group inline-flex items-center gap-3 border border-white/10 px-5 py-3 text-sm uppercase tracking-[0.15em] text-white/70 transition-all hover:border-gold-400/40 hover:text-white"
 								>
 									<span>Join the Discord</span>
 
-									<span className="text-amber-400 transition-transform duration-300 group-hover:translate-x-1">
+									<span className="text-gold-400 transition-transform duration-300 group-hover:translate-x-1">
 										→
 									</span>
 								</a>

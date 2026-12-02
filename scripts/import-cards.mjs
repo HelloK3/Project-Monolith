@@ -36,7 +36,8 @@ const statLabels = {
 
 const costLabels = {
 	vitality: "Vitality",
-	dexterity: "Dexterity",
+	// The game files call it Dexterity, but the game shows players "Agility".
+	dexterity: "Agility",
 	intellect: "Intellect",
 	gold: "Gold",
 };
