@@ -2,7 +2,7 @@ import AmbientVideo from "@/components/AmbientVideo";
 
 export default function GameplaySection() {
 	return (
-		<section id="gameplay" className="scroll-mt-16 relative overflow-hidden bg-[#0b0f14] px-6 py-24 md:py-32">
+		<section id="gameplay" className="scroll-mt-16 relative overflow-hidden bg-[#111111] px-6 py-24 md:py-32">
 			<div className="mx-auto grid max-w-7xl items-center gap-16 md:grid-cols-2">
 				{/* Text */}
 				<div>
@@ -28,20 +28,21 @@ export default function GameplaySection() {
 				</div>
 
 				{/* Gameplay: a loop of ultimate abilities cut from the hero clips */}
+				{/* Framed like the trailer thumbnails on Paragon's website: a gold label above a thin gold border */}
 				<figure>
-					<div className="relative aspect-video overflow-hidden border border-white/10 bg-white/[0.03]">
+					<p className="mb-3 text-xs uppercase tracking-[0.25em] text-gold-400">In-game footage</p>
+
+					<div className="relative aspect-video overflow-hidden border border-gold-400/80 bg-white/[0.03] shadow-[0_20px_60px_rgb(0_0_0/0.5)]">
 						<AmbientVideo
 							src="/videos/gameplay.webm"
 							poster="/videos/gameplay.jpg"
 							lazy
 							className="absolute inset-0 h-full w-full object-cover"
 						/>
-
-						<div className="absolute bottom-0 left-0 h-px w-1/3 bg-gold-400" />
 					</div>
 
 					<figcaption className="mt-4 text-[10px] uppercase tracking-[0.3em] text-white/55">
-						In-game footage · Ultimates from Kwang, Riktor, Shinbi, Sevarog, Wraith, Narbash, Gideon and Twinblast
+						Ultimates from Kwang, Riktor, Shinbi, Sevarog, Wraith, Narbash, Gideon and Twinblast
 					</figcaption>
 				</figure>
 			</div>

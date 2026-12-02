@@ -56,8 +56,8 @@ export default function AffinitySection() {
 	}));
 
 	return (
-		<section id="affinities" className="scroll-mt-16 relative overflow-hidden bg-[#0b0f14] px-6 py-24 md:py-32">
-			<div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_25%_50%,rgb(212_178_95/0.06),transparent_60%)]" />
+		<section id="affinities" className="scroll-mt-16 relative overflow-hidden bg-[#111111] px-6 py-24 md:py-32">
+			<div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_25%_50%,rgb(219_189_104/0.06),transparent_60%)]" />
 			<div className="relative mx-auto max-w-7xl">
 				<div className="mb-16 max-w-3xl">
 					<p className="mb-4 text-sm uppercase tracking-[0.4em] text-gold-400">The Cards</p>

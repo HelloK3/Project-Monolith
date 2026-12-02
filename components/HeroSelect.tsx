@@ -38,7 +38,7 @@ export default function HeroSelect({ heroes }: { heroes: HeroOption[] }) {
 		<div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-12">
 			{/* Preview */}
 			<div className="hidden lg:block">
-				<div className="sticky top-24 overflow-hidden border border-white/10 bg-[#0b0f14]">
+				<div className="sticky top-24 overflow-hidden border border-white/10 bg-[#111111]">
 					<div className="relative aspect-[16/11]">
 						{selected.background && (
 							<Image
@@ -50,7 +50,7 @@ export default function HeroSelect({ heroes }: { heroes: HeroOption[] }) {
 								className="animate-[fade-in_400ms_ease-out] object-cover object-[65%_30%]"
 							/>
 						)}
-						<div className="absolute inset-0 bg-gradient-to-t from-[#0b0f14] via-[#0b0f14]/50 to-transparent" />
+						<div className="absolute inset-0 bg-gradient-to-t from-[#111111] via-[#111111]/50 to-transparent" />
 
 						<div className="absolute inset-x-0 bottom-0 p-8">
 							<p className="flex items-center gap-3 text-xs uppercase tracking-[0.4em] text-gold-400 [text-shadow:0_1px_6px_rgb(0_0_0/0.9)]">
@@ -124,9 +124,9 @@ export default function HeroSelect({ heroes }: { heroes: HeroOption[] }) {
 								href={`/heroes/${hero.slug}`}
 								onMouseEnter={() => setSelectedSlug(hero.slug)}
 								onFocus={() => setSelectedSlug(hero.slug)}
-								className={`group relative block aspect-square overflow-hidden border bg-[#0b0f14] outline-none transition-[border-color,box-shadow] duration-200 ${
+								className={`group relative block aspect-square overflow-hidden border bg-[#111111] outline-none transition-[border-color,box-shadow] duration-200 ${
 									isSelected
-										? "border-white/10 lg:border-gold-400 lg:shadow-[0_0_0_1px_var(--color-gold-400),0_0_24px_rgb(212_178_95/0.35)]"
+										? "border-white/10 lg:border-gold-400 lg:shadow-[0_0_0_1px_var(--color-gold-400),0_0_24px_rgb(219_189_104/0.35)]"
 										: "border-white/10 hover:border-white/40"
 								}`}
 							>

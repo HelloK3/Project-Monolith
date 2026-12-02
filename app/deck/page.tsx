@@ -19,9 +19,9 @@ export default function DeckPage() {
 	}));
 
 	return (
-		<main className="min-h-screen bg-[#080b0f] text-white">
+		<main className="min-h-screen bg-[#0b0b0b] text-white">
 			<section className="relative overflow-hidden border-b border-white/10 px-6 pb-16 pt-32 md:px-12 md:pb-20 md:pt-40">
-				<div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_80%_20%,rgb(212_178_95/0.08),transparent_60%)]" />
+				<div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_80%_20%,rgb(219_189_104/0.08),transparent_60%)]" />
 				<div className="relative mx-auto max-w-7xl">
 					<p className="mb-5 text-sm uppercase tracking-[0.4em] text-gold-400">Deck Builder</p>
 					<h1 className="max-w-4xl text-6xl font-bold uppercase tracking-wide md:text-8xl">Forge a deck.</h1>

@@ -59,10 +59,10 @@ export default async function HeroesPage({ searchParams }: HeroesPageProps) {
 	];
 
 	return (
-		<main className="min-h-screen bg-[#080b0f] text-white">
+		<main className="min-h-screen bg-[#0b0b0b] text-white">
 			{/* Header */}
 			<section className="relative overflow-hidden border-b border-white/10 px-6 pb-16 pt-32 md:px-12 md:pb-20 md:pt-40">
-				<div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_0%,rgb(212_178_95/0.08),transparent_60%)]" />
+				<div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_0%,rgb(219_189_104/0.08),transparent_60%)]" />
 				<div className="relative mx-auto max-w-7xl">
 					<p className="mb-5 text-sm uppercase tracking-[0.4em] text-gold-400">
 						The Heroes
@@ -122,7 +122,7 @@ export default async function HeroesPage({ searchParams }: HeroesPageProps) {
 					{visibleHeroes.length > 0 ? (
 						<HeroSelect key={activeRole ?? "all"} heroes={options} />
 					) : (
-						<div className="border border-white/10 bg-[#0b0f14] px-8 py-16 text-center">
+						<div className="border border-white/10 bg-[#111111] px-8 py-16 text-center">
 							<p className="text-sm uppercase tracking-[0.3em] text-white/60">
 								No {activeRole && getRole(activeRole).name} heroes added yet
 							</p>

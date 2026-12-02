@@ -101,10 +101,10 @@ export default async function CardsPage({ searchParams }: CardsPageProps) {
 			.join(" ") || "All";
 
 	return (
-		<main className="min-h-screen bg-[#080b0f] text-white">
+		<main className="min-h-screen bg-[#0b0b0b] text-white">
 			{/* Header */}
 			<section className="relative overflow-hidden border-b border-white/10 px-6 pb-20 pt-32 md:px-12 md:pb-24 md:pt-40">
-				<div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_75%_60%,rgb(212_178_95/0.09),transparent_60%)]" />
+				<div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_75%_60%,rgb(219_189_104/0.09),transparent_60%)]" />
 
 				<div className="relative mx-auto grid max-w-7xl items-center gap-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,480px)]">
 					<div>
@@ -125,7 +125,7 @@ export default async function CardsPage({ searchParams }: CardsPageProps) {
 						{/* Attribute key */}
 						<dl className="mt-10 grid max-w-2xl gap-px border border-white/10 bg-white/10 sm:grid-cols-3">
 							{attributes.map((attribute) => (
-								<div key={attribute.name} className="flex items-center gap-4 bg-[#0b0f14] p-4">
+								<div key={attribute.name} className="flex items-center gap-4 bg-[#111111] p-4">
 									<Image src={attributeIcon(attribute.name)!} alt="" width={36} height={36} className="size-9" />
 									<div>
 										<dt className="text-xs font-semibold uppercase tracking-[0.25em]" style={{ color: attribute.color }}>
@@ -213,7 +213,7 @@ export default async function CardsPage({ searchParams }: CardsPageProps) {
 							))}
 						</div>
 					) : (
-						<div className="border border-white/10 bg-[#0b0f14] px-8 py-16 text-center">
+						<div className="border border-white/10 bg-[#111111] px-8 py-16 text-center">
 							<p className="text-sm uppercase tracking-[0.3em] text-white/60">
 								No {heading.toLowerCase()} cards
 							</p>

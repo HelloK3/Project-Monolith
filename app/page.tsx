@@ -1,4 +1,5 @@
 import AffinitySection from "@/components/AffinitySection";
+import PrepareSection from "@/components/PrepareSection";
 import RolesSection from "@/components/RolesSection";
 import ObjectiveSection from "@/components/ObjectiveSection";
 import BattlefieldSection from "@/components/BattlefieldSection";
@@ -18,6 +19,7 @@ export default function Home() {
 			<ObjectiveSection />
 			<RolesSection />
 			<AffinitySection />
+			<PrepareSection />
 		</main>
 	);
 }

@@ -19,7 +19,7 @@ export default function HeroMonogram({ name, className = "" }: HeroMonogramProps
 	return (
 		<div
 			aria-hidden="true"
-			className={`absolute inset-0 flex items-center justify-center bg-[radial-gradient(ellipse_at_center,rgba(245,158,11,0.10),transparent_65%)] ${className}`}
+			className={`absolute inset-0 flex items-center justify-center bg-[radial-gradient(ellipse_at_center,rgba(219,189,104,0.10),transparent_65%)] ${className}`}
 		>
 			<span className="select-none text-[clamp(4rem,12vw,9rem)] font-bold uppercase leading-none tracking-[-0.04em] text-white/[0.07]">
 				{initials}

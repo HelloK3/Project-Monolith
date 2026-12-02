@@ -43,7 +43,7 @@ export default function BattlefieldSection() {
 		: { left: 0.35, mid: 0.35, right: 0.35 };
 
 	return (
-		<section id="battlefield" className="scroll-mt-16 bg-[#080b0f] px-6 py-24 md:py-32">
+		<section id="battlefield" className="scroll-mt-16 bg-[#0b0b0b] px-6 py-24 md:py-32">
 			<div className="mx-auto max-w-7xl">
 				<div className="mx-auto mb-16 max-w-3xl text-center">
 					<p className="mb-4 text-sm uppercase tracking-[0.4em] text-gold-400">
@@ -91,7 +91,7 @@ export default function BattlefieldSection() {
 										onBlur={() => setActive(null)}
 										onClick={() => setActive(isActive ? null : area)}
 										className={`p-7 text-left transition-colors focus-visible:outline focus-visible:outline-1 focus-visible:-outline-offset-1 focus-visible:outline-gold-400 md:p-8 ${
-											isActive ? "bg-[#131a22]" : "bg-[#0b0f14]"
+											isActive ? "bg-[#1c1c1c]" : "bg-[#111111]"
 										}`}
 									>
 										<div className="flex items-center gap-4">

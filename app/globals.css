@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
-/* The site is dark-only: these match the page backgrounds used throughout. */
+/* The site is dark-only. Neutral blacks, like Paragon's website, not blue-tinted ones. */
 :root {
-	--background: #080b0f;
+	--background: #0b0b0b;
 	--foreground: #ffffff;
 	color-scheme: dark;
 }
@@ -14,10 +14,10 @@
 	--font-mono: var(--font-geist-mono);
 	--font-display: var(--font-barlow-condensed);
 
-	/* Paragon's gold: the muted, slightly green gold of the game's UI and website. */
-	--color-gold-300: #e8d49a;
-	--color-gold-400: #d4b25f;
-	--color-gold-500: #a88a43;
+	/* Paragon's gold, from the color palette of Paragon's own website. */
+	--color-gold-300: #ecd89a;
+	--color-gold-400: #dbbd68;
+	--color-gold-500: #ad9147;
 }
 
 body {

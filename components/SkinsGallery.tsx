@@ -20,7 +20,7 @@ export default function SkinsGallery({ heroName, skins }: SkinsGalleryProps) {
 	const active = skins[activeIndex];
 
 	return (
-		<div className="border border-white/10 bg-[#0b0f14]">
+		<div className="border border-white/10 bg-[#111111]">
 			{/* Selected skin */}
 			<div className="relative aspect-video overflow-hidden bg-black">
 				{skins.map((skin, index) => (
@@ -58,7 +58,7 @@ export default function SkinsGallery({ heroName, skins }: SkinsGalleryProps) {
 							aria-pressed={isActive}
 							aria-label={`Show ${skin.name} skin`}
 							onClick={() => setActiveIndex(index)}
-							className={`group relative bg-[#0b0f14] p-2 text-left transition-colors focus-visible:outline focus-visible:outline-1 focus-visible:-outline-offset-1 focus-visible:outline-gold-400 sm:p-3 ${
+							className={`group relative bg-[#111111] p-2 text-left transition-colors focus-visible:outline focus-visible:outline-1 focus-visible:-outline-offset-1 focus-visible:outline-gold-400 sm:p-3 ${
 								isActive ? "bg-white/[0.045]" : "hover:bg-white/[0.025]"
 							}`}
 						>

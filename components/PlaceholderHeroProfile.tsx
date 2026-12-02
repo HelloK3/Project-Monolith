@@ -27,7 +27,7 @@ export default function PlaceholderHeroProfile({ hero }: { hero: PlaceholderHero
 	const role = getRole(hero.role);
 
 	return (
-		<main className="min-h-screen bg-[#080b0f] text-white">
+		<main className="min-h-screen bg-[#0b0b0b] text-white">
 			{/* Hero Header */}
 			<section className="relative min-h-[70vh] overflow-hidden border-b border-white/10">
 				<div className="absolute inset-0">
@@ -41,7 +41,7 @@ export default function PlaceholderHeroProfile({ hero }: { hero: PlaceholderHero
 					)}
 
 					<div className="absolute inset-0 bg-black/50" />
-					<div className="absolute inset-0 bg-gradient-to-t from-[#080b0f] via-[#080b0f]/40 to-[#080b0f]/30" />
+					<div className="absolute inset-0 bg-gradient-to-t from-[#0b0b0b] via-[#0b0b0b]/40 to-[#0b0b0b]/30" />
 				</div>
 
 				<div className="relative mx-auto flex min-h-[70vh] max-w-7xl items-end px-6 pb-20 pt-32 md:px-12 md:pb-24">
@@ -85,7 +85,7 @@ export default function PlaceholderHeroProfile({ hero }: { hero: PlaceholderHero
 
 					<div className="mt-12 grid gap-px bg-white/10 md:grid-cols-3">
 						{upcomingSections.map((section) => (
-							<div key={section.label} className="bg-[#0b0f14] p-8 md:p-10">
+							<div key={section.label} className="bg-[#111111] p-8 md:p-10">
 								<p className="text-[10px] uppercase tracking-[0.3em] text-white/55">
 									{section.label}
 								</p>

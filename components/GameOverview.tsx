@@ -18,7 +18,7 @@ export default function GameOverview() {
 	const fanCardData = fanCards.flatMap((slug) => cards.filter((card) => card.slug === slug));
 
 	return (
-		<section id="game" className="scroll-mt-16 bg-[#0b0f14] px-6 py-24 md:py-32">
+		<section id="game" className="scroll-mt-16 bg-[#111111] px-6 py-24 md:py-32">
 			<div className="mx-auto max-w-6xl">
 				<div className="mb-16 max-w-3xl">
 					<p className="mb-4 text-sm uppercase tracking-[0.4em] text-gold-400">
@@ -113,7 +113,7 @@ function OverviewCard({
 			href={href}
 			className="group flex flex-col border border-white/10 bg-white/[0.03] transition-colors hover:border-gold-400/40 focus-visible:border-gold-400/60 focus-visible:outline-none"
 		>
-			<div className="relative aspect-[16/10] overflow-hidden border-b border-white/10 bg-[radial-gradient(ellipse_at_center,rgb(212_178_95/0.08),transparent_70%)]">
+			<div className="relative aspect-[16/10] overflow-hidden border-b border-white/10 bg-[radial-gradient(ellipse_at_center,rgb(219_189_104/0.08),transparent_70%)]">
 				{visual}
 			</div>
 

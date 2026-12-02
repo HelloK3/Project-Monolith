@@ -92,7 +92,7 @@ export default function MatchSimulator({ deckCards }: { deckCards: Card[] }) {
 						{attributeNames.map((name) => {
 							const info = attributeInfo[name];
 							return (
-								<div key={name} className="border border-white/10 bg-[#0b0f14] p-5">
+								<div key={name} className="border border-white/10 bg-[#111111] p-5">
 									<div className="flex items-center gap-3">
 										<Image src={attributeIcon(name)!} alt="" width={36} height={36} className="size-9" />
 										<div>

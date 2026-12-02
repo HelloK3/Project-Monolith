@@ -14,7 +14,7 @@ export default function HeroSection() {
 
 			{/* Shade the left side, where the text sits, and the bottom edge */}
 			<div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/30 to-transparent" />
-			<div className="absolute inset-0 bg-gradient-to-t from-[#0b0f14] via-transparent to-transparent" />
+			<div className="absolute inset-0 bg-gradient-to-t from-[#111111] via-transparent to-transparent" />
 
 			{/* Hero Content, left-aligned like Paragon's own site */}
 			<div className="relative z-10 mx-auto flex min-h-[calc(100svh-4rem)] max-w-7xl items-center px-6 md:px-12">

@@ -8,7 +8,7 @@ export const mapAreas: MapArea[] = ["left", "mid", "right", "jungle"];
 /** One color per area, so each lane reads as its own route on the map. */
 export const areaColors: Record<MapArea, string> = {
 	left: "#e8604f", // Offlane: ember red
-	mid: "#d4b25f", // Mid lane: Paragon gold
+	mid: "#dbbd68", // Mid lane: Paragon gold
 	right: "#4fa3f0", // Duo lane: sky blue
 	jungle: "#5fcf7a", // Jungle: green
 };

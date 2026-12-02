@@ -45,7 +45,7 @@ export default function AbilityShowcase({ abilities }: AbilityShowcaseProps) {
 	};
 
 	return (
-		<div className="border border-white/10 bg-[#0b0f14]">
+		<div className="border border-white/10 bg-[#111111]">
 			{/* Ability navigation */}
 			<div
 				role="tablist"

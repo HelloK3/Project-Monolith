@@ -59,7 +59,7 @@ export default function ImageFan({ images, itemClassName, sizes }: ImageFanProps
 			items={images.map((image) => ({
 				key: image.src,
 				content: (
-					<div className="relative size-full overflow-hidden border border-white/15 bg-[#0b0f14] shadow-[0_10px_30px_rgb(0_0_0/0.6)]">
+					<div className="relative size-full overflow-hidden border border-white/15 bg-[#111111] shadow-[0_10px_30px_rgb(0_0_0/0.6)]">
 						<Image src={image.src} alt={image.alt} fill sizes={sizes} className="object-cover" />
 					</div>
 				),

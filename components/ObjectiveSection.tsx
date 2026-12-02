@@ -42,7 +42,7 @@ const objectives: { number: string; title: string; description: string; visual: 
 
 export default function ObjectiveSection() {
 	return (
-		<section id="objectives" className="scroll-mt-16 relative overflow-hidden bg-[#0b0f14] px-6 py-24 md:py-32">
+		<section id="objectives" className="scroll-mt-16 relative overflow-hidden bg-[#111111] px-6 py-24 md:py-32">
 			<div className="mx-auto max-w-7xl">
 				<div className="mb-16 max-w-3xl">
 					<p className="mb-4 text-sm uppercase tracking-[0.4em] text-gold-400">
@@ -62,7 +62,7 @@ export default function ObjectiveSection() {
 				<ol className="grid gap-10 sm:grid-cols-2 md:grid-cols-4 md:gap-6">
 					{objectives.map((objective, index) => (
 						<li key={objective.number} className="relative">
-							<div className="relative aspect-[4/3] overflow-hidden border border-white/10 bg-[#080b0f] md:aspect-square">
+							<div className="relative aspect-[4/3] overflow-hidden border border-white/10 bg-[#0b0b0b] md:aspect-square">
 								{objective.visual}
 
 								<span className="absolute left-3 top-3 border border-gold-400/40 bg-black/60 px-2 py-1 text-xs tracking-[0.2em] text-gold-400">

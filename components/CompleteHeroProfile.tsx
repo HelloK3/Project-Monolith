@@ -11,7 +11,7 @@ import { classIcon, traitIcon } from "@/data/ui-icons";
 /** The full hero page: header art, profile, stats, and abilities. */
 export default function CompleteHeroProfile({ hero }: { hero: CompleteHero }) {
 	return (
-		<main className="min-h-screen bg-[#080b0f] text-white">
+		<main className="min-h-screen bg-[#0b0b0b] text-white">
 			{/* Hero Header */}
 			<section className="relative min-h-[calc(100svh-4rem)] overflow-hidden border-b border-white/10">
 				{/* Atmospheric background */}
@@ -29,11 +29,11 @@ export default function CompleteHeroProfile({ hero }: { hero: CompleteHero }) {
 					<div className="absolute inset-0 bg-black/10" />
 
 					{/* Fade toward the bottom */}
-					<div className="absolute inset-0 bg-gradient-to-t from-[#080b0f] via-transparent to-[#080b0f]/30" />
+					<div className="absolute inset-0 bg-gradient-to-t from-[#0b0b0b] via-transparent to-[#0b0b0b]/30" />
 
 					{/* Without cut-out art, the banner is the hero image: keep the text side readable */}
 					{!hero.artwork && (
-						<div className="absolute inset-0 bg-gradient-to-r from-[#080b0f]/60 via-transparent to-transparent" />
+						<div className="absolute inset-0 bg-gradient-to-r from-[#0b0b0b]/60 via-transparent to-transparent" />
 					)}
 				</div>
 
@@ -53,7 +53,7 @@ export default function CompleteHeroProfile({ hero }: { hero: CompleteHero }) {
 
 				{/* Fade artwork into the bottom of the page */}
 				{hero.artwork && (
-					<div className="absolute inset-0 bg-gradient-to-t from-[#080b0f] via-transparent to-[#080b0f]/20" />
+					<div className="absolute inset-0 bg-gradient-to-t from-[#0b0b0b] via-transparent to-[#0b0b0b]/20" />
 				)}
 
 				{/* Main content */}
@@ -136,7 +136,7 @@ export default function CompleteHeroProfile({ hero }: { hero: CompleteHero }) {
 						</div>
 
 						{/* Hero Profile */}
-						<div className="border border-white/10 bg-[#0b0f14]">
+						<div className="border border-white/10 bg-[#111111]">
 							<div className="border-b border-white/10 px-6 py-5">
 								<p className="text-xs uppercase tracking-[0.3em] text-white/55">
 									Hero Profile

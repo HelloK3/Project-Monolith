@@ -41,7 +41,7 @@ export default function AffinityWheel({ entries }: { entries: AffinityEntry[] })
 			<div className="relative mx-auto aspect-square w-full max-w-[460px]">
 				<svg viewBox="0 0 100 100" aria-hidden="true" className="absolute inset-0 size-full overflow-visible">
 					<circle cx="50" cy="50" r="38" fill="none" stroke="rgb(255 255 255 / 0.12)" strokeWidth="0.3" />
-					<circle cx="50" cy="50" r="38" fill="none" stroke="rgb(212 178 95 / 0.25)" strokeWidth="0.3" strokeDasharray="0.6 2.4" />
+					<circle cx="50" cy="50" r="38" fill="none" stroke="rgb(219 189 104 / 0.25)" strokeWidth="0.3" strokeDasharray="0.6 2.4" />
 					{/* A chevron halfway between each pair, pointing along the cycle */}
 					{entries.map((_, index) => {
 						const mid = point(index + 0.5, total, 38);
@@ -51,7 +51,7 @@ export default function AffinityWheel({ entries }: { entries: AffinityEntry[] })
 								key={index}
 								d="M -1.2 -1.6 L 0.8 0 L -1.2 1.6"
 								fill="none"
-								stroke="rgb(212 178 95 / 0.8)"
+								stroke="rgb(219 189 104 / 0.8)"
 								strokeWidth="0.5"
 								transform={`translate(${mid.x} ${mid.y}) rotate(${angle})`}
 							/>
@@ -94,7 +94,7 @@ export default function AffinityWheel({ entries }: { entries: AffinityEntry[] })
 								style={{ left: `${x}%`, top: `${y}%` }}
 							>
 								<span
-									className={`flex size-14 rotate-45 items-center justify-center border bg-[#0b0f14] transition-[border-color,box-shadow,transform] duration-300 group-focus-visible:outline group-focus-visible:outline-1 group-focus-visible:outline-offset-4 group-focus-visible:outline-white sm:size-16 ${
+									className={`flex size-14 rotate-45 items-center justify-center border bg-[#111111] transition-[border-color,box-shadow,transform] duration-300 group-focus-visible:outline group-focus-visible:outline-1 group-focus-visible:outline-offset-4 group-focus-visible:outline-white sm:size-16 ${
 										isSelected ? "scale-110" : "border-white/20 group-hover:border-white/50"
 									}`}
 									style={

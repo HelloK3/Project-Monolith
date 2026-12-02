@@ -3,7 +3,7 @@ import { site } from "@/data/site";
 
 export default function Footer() {
 	return (
-		<footer className="border-t border-white/10 bg-[#06090d] text-white">
+		<footer className="border-t border-white/10 bg-[#080808] text-white">
 			<div className="mx-auto max-w-7xl px-6 py-16 md:px-12 md:py-20">
 				<div className="grid gap-12 md:grid-cols-[1.5fr_1fr_1fr]">
 					{/* Brand */}

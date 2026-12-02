@@ -22,7 +22,7 @@ function featuredHeroes(slugs: string[]) {
 
 export default function RolesSection() {
 	return (
-		<section id="roles" className="scroll-mt-16 bg-[#080b0f] px-6 py-24 md:py-32">
+		<section id="roles" className="scroll-mt-16 bg-[#0b0b0b] px-6 py-24 md:py-32">
 			<div className="mx-auto max-w-7xl">
 				{/* Heading */}
 				<div className="mb-16 max-w-3xl">
@@ -47,7 +47,7 @@ export default function RolesSection() {
 						<Link
 							key={role.slug}
 							href={`/heroes?role=${role.slug}`}
-							className="group relative flex flex-col justify-between gap-8 overflow-hidden bg-[#0b0f14] p-6 transition-all duration-300 hover:bg-[#111820] focus-visible:bg-[#111820] focus-visible:outline focus-visible:outline-1 focus-visible:-outline-offset-1 focus-visible:outline-gold-400 md:min-h-80"
+							className="group relative flex flex-col justify-between gap-8 overflow-hidden bg-[#111111] p-6 transition-all duration-300 hover:bg-[#111820] focus-visible:bg-[#111820] focus-visible:outline focus-visible:outline-1 focus-visible:-outline-offset-1 focus-visible:outline-gold-400 md:min-h-80"
 						>
 							{/* Where the role plays, with three of its heroes */}
 							<div className="relative -mx-6 -mt-6 mb-2 aspect-[16/9] overflow-hidden border-b border-white/10 md:aspect-square">
@@ -64,7 +64,7 @@ export default function RolesSection() {
 									{featuredHeroes(roleDetails[role.slug].heroes).map((hero) => (
 										<div
 											key={hero.slug}
-											className="relative -mx-2 aspect-square w-[18%] md:w-[28%] overflow-hidden border border-white/20 bg-[#0b0f14] shadow-[0_6px_20px_rgb(0_0_0/0.7)] transition-all duration-500 ease-out group-hover:mx-1 group-hover:-translate-y-2 group-focus-visible:mx-1 group-focus-visible:-translate-y-2"
+											className="relative -mx-2 aspect-square w-[18%] md:w-[28%] overflow-hidden border border-white/20 bg-[#111111] shadow-[0_6px_20px_rgb(0_0_0/0.7)] transition-all duration-500 ease-out group-hover:mx-1 group-hover:-translate-y-2 group-focus-visible:mx-1 group-focus-visible:-translate-y-2"
 										>
 											<Image src={hero.portrait} alt="" fill sizes="80px" className="object-cover" />
 										</div>

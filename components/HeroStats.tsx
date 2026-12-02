@@ -85,7 +85,7 @@ export default function HeroStats({ hero }: HeroStatsProps) {
 	const { stats } = hero;
 
 	return (
-		<section className="border border-white/10 bg-[#0b0f14]">
+		<section className="border border-white/10 bg-[#111111]">
 			<div className="grid lg:grid-cols-[0.9fr_1.1fr]">
 				{/* Combat Profile */}
 				<div className="border-b border-white/10 p-8 lg:border-b-0 lg:border-r md:p-10">

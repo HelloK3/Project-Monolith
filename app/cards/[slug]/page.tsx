@@ -49,7 +49,7 @@ export default async function CardPage({ params }: CardPageProps) {
 	);
 
 	return (
-		<main className="min-h-screen bg-[#080b0f] text-white">
+		<main className="min-h-screen bg-[#0b0b0b] text-white">
 			<section className="overflow-hidden border-b border-white/10 px-6 pb-20 pt-28 md:px-12 md:pb-28 md:pt-36">
 				<div className="mx-auto max-w-7xl">
 					<Link
@@ -107,7 +107,7 @@ export default async function CardPage({ params }: CardPageProps) {
 
 							{/* Stats and costs */}
 							<div className="mt-12 grid gap-px border border-white/10 bg-white/10 sm:grid-cols-2">
-								<div className="bg-[#0b0f14] p-6">
+								<div className="bg-[#111111] p-6">
 									<p className="text-[10px] uppercase tracking-[0.3em] text-white/55">Grants</p>
 									<ul className="mt-5 space-y-4">
 										{card.stats.map((stat) => {
@@ -123,7 +123,7 @@ export default async function CardPage({ params }: CardPageProps) {
 									</ul>
 								</div>
 
-								<div className="bg-[#0b0f14] p-6">
+								<div className="bg-[#111111] p-6">
 									<p className="text-[10px] uppercase tracking-[0.3em] text-white/55">Costs</p>
 									<ul className="mt-5 space-y-4">
 										{card.costs.map((cost) => {

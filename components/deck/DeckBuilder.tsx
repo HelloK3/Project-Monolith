@@ -161,7 +161,7 @@ export default function DeckBuilder({ cards, heroes }: DeckBuilderProps) {
 													<GameCard card={card} sizes="(max-width: 640px) 45vw, 200px" />
 													{inDeck && (
 														<span className="absolute inset-0 flex items-center justify-center bg-black/45">
-															<span className="flex size-12 rotate-45 items-center justify-center border border-gold-300 bg-black/70 shadow-[0_0_20px_rgb(212_178_95/0.5)]">
+															<span className="flex size-12 rotate-45 items-center justify-center border border-gold-300 bg-black/70 shadow-[0_0_20px_rgb(219_189_104/0.5)]">
 																<span className="-rotate-45 text-lg text-gold-300">✓</span>
 															</span>
 														</span>
@@ -184,7 +184,7 @@ export default function DeckBuilder({ cards, heroes }: DeckBuilderProps) {
 
 				{/* Right: the deck */}
 				<aside id="deck" aria-label="Your deck" className="scroll-mt-20 lg:sticky lg:top-20 lg:self-start">
-					<div className="border border-white/10 bg-[#0b0f14]">
+					<div className="border border-white/10 bg-[#111111]">
 						<div className="border-b border-white/10 p-5">
 							<label className="block text-[10px] uppercase tracking-[0.3em] text-white/50" htmlFor="deck-name">
 								Deck name
@@ -210,7 +210,7 @@ export default function DeckBuilder({ cards, heroes }: DeckBuilderProps) {
 										id="deck-hero"
 										value={deck.hero ?? ""}
 										onChange={(event) => save({ ...deck, hero: event.target.value || undefined })}
-										className="mt-1 w-full border border-white/10 bg-[#080b0f] px-2 py-1.5 text-sm text-white outline-none focus:border-gold-400"
+										className="mt-1 w-full border border-white/10 bg-[#0b0b0b] px-2 py-1.5 text-sm text-white outline-none focus:border-gold-400"
 									>
 										<option value="">Any hero</option>
 										{heroes.map((h) => (
@@ -336,7 +336,7 @@ export default function DeckBuilder({ cards, heroes }: DeckBuilderProps) {
 			{deck.affinities.length > 0 && (
 				<a
 					href="#deck"
-					className="fixed inset-x-4 bottom-4 z-40 flex items-center justify-between border border-gold-400/50 bg-[#0b0f14]/95 px-5 py-3 text-xs uppercase tracking-[0.25em] text-white shadow-[0_10px_30px_rgb(0_0_0/0.6)] backdrop-blur lg:hidden"
+					className="fixed inset-x-4 bottom-4 z-40 flex items-center justify-between border border-gold-400/50 bg-[#111111]/95 px-5 py-3 text-xs uppercase tracking-[0.25em] text-white shadow-[0_10px_30px_rgb(0_0_0/0.6)] backdrop-blur lg:hidden"
 				>
 					<span>
 						Deck <span className="font-semibold text-gold-300">{deck.cards.length}</span> / {maxDeckSize}
