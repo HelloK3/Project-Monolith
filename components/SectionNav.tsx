@@ -8,6 +8,7 @@ const sections = [
 	{ id: "battlefield", label: "Battlefield" },
 	{ id: "objectives", label: "Objective" },
 	{ id: "roles", label: "Roles" },
+	{ id: "affinities", label: "Cards" },
 ];
 
 /**
