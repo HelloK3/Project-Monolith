@@ -92,7 +92,7 @@ export default function ObjectiveSection() {
 				{/* Final objective: the two bases face off */}
 				<div className="relative mt-20 overflow-hidden border border-white/10">
 					<div className="grid grid-cols-2">
-						<div className="relative aspect-[4/3] md:aspect-[16/10]">
+						<div className="relative aspect-[3/4] sm:aspect-[4/3] md:aspect-[16/10]">
 							<Image
 								src="/images/home/dawn.webp"
 								alt="The Dawn base, a white and gold citadel beneath a glowing blue core"
@@ -101,7 +101,7 @@ export default function ObjectiveSection() {
 								className="object-cover object-[50%_40%]"
 							/>
 						</div>
-						<div className="relative aspect-[4/3] md:aspect-[16/10]">
+						<div className="relative aspect-[3/4] sm:aspect-[4/3] md:aspect-[16/10]">
 							<Image
 								src="/images/home/dusk.webp"
 								alt="The Dusk base, a dark spiked spire split by a molten seam"
@@ -116,10 +116,10 @@ export default function ObjectiveSection() {
 					<div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-black/10" />
 					<div className="pointer-events-none absolute inset-y-0 left-1/2 w-px bg-gold-400/60" />
 
-					<span className="absolute left-4 top-4 text-[10px] uppercase tracking-[0.35em] text-white/80 md:left-6 md:top-6">
+					<span className="absolute left-4 top-4 bg-black/70 px-2 py-1 text-[11px] uppercase tracking-[0.35em] text-white md:left-6 md:top-6">
 						Dawn
 					</span>
-					<span className="absolute right-4 top-4 text-[10px] uppercase tracking-[0.35em] text-white/80 md:right-6 md:top-6">
+					<span className="absolute right-4 top-4 bg-black/70 px-2 py-1 text-[11px] uppercase tracking-[0.35em] text-white md:right-6 md:top-6">
 						Dusk
 					</span>
 

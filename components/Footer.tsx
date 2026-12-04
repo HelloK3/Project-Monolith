@@ -5,10 +5,10 @@ export default function Footer() {
 	return (
 		<footer className="border-t border-white/10 bg-[#080808] text-white">
 			<div className="mx-auto max-w-7xl px-6 py-16 md:px-12 md:py-20">
-				<div className="grid gap-12 md:grid-cols-[1.5fr_1fr_1fr]">
+				<div className={`grid gap-12 ${site.discordUrl ? "md:grid-cols-[1.5fr_1fr_1fr]" : "md:grid-cols-[2fr_1fr]"}`}>
 					{/* Brand */}
 					<div>
-						<p className="text-3xl font-bold uppercase tracking-[0.2em]">
+						<p className="font-display text-4xl font-bold uppercase tracking-[0.2em]">
 							Monolith
 						</p>
 
@@ -30,40 +30,28 @@ export default function Footer() {
 							Explore
 						</p>
 
-						<nav className="mt-6 flex flex-col gap-4">
-							<Link
-								href="/heroes"
-								className="text-sm text-white/50 transition-colors hover:text-white"
-							>
+						{/* Pages first, in navbar order, then the home page's sections in page order */}
+						<nav className="mt-3 flex flex-col">
+							<Link href="/heroes" className="py-3 text-sm text-white/50 transition-colors hover:text-white md:py-2">
 								Heroes
 							</Link>
-
-							<Link
-								href="/cards"
-								className="text-sm text-white/50 transition-colors hover:text-white"
-							>
+							<Link href="/cards" className="py-3 text-sm text-white/50 transition-colors hover:text-white md:py-2">
 								Cards
 							</Link>
-
-							<Link
-								href="/#battlefield"
-								className="text-sm text-white/50 transition-colors hover:text-white"
-							>
+							<Link href="/deck" className="py-3 text-sm text-white/50 transition-colors hover:text-white md:py-2">
+								Deck Builder
+							</Link>
+							<Link href="/#gameplay" className="py-3 text-sm text-white/50 transition-colors hover:text-white md:py-2">
+								Gameplay
+							</Link>
+							<Link href="/#battlefield" className="py-3 text-sm text-white/50 transition-colors hover:text-white md:py-2">
 								Battlefield
 							</Link>
-
-							<Link
-								href="/#objectives"
-								className="text-sm text-white/50 transition-colors hover:text-white"
-							>
+							<Link href="/#objectives" className="py-3 text-sm text-white/50 transition-colors hover:text-white md:py-2">
 								Objectives
 							</Link>
-
-							<Link
-								href="/#gameplay"
-								className="text-sm text-white/50 transition-colors hover:text-white"
-							>
-								Gameplay
+							<Link href="/#roles" className="py-3 text-sm text-white/50 transition-colors hover:text-white md:py-2">
+								Roles
 							</Link>
 						</nav>
 					</div>

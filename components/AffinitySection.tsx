@@ -67,7 +67,7 @@ export default function AffinitySection() {
 					<blockquote className="mt-6 border-l border-gold-400/50 pl-5 text-lg italic leading-8 text-white/60">
 						&ldquo;Growth leads to knowledge, which brings about order. But order inevitably sinks
 						into death, causing chaos.&rdquo;
-						<footer className="mt-2 text-xs not-italic uppercase tracking-[0.3em] text-white/45">
+						<footer className="mt-2 text-xs not-italic uppercase tracking-[0.3em] text-white/55">
 							From Paragon&apos;s lore
 						</footer>
 					</blockquote>

@@ -123,7 +123,7 @@ export default function RoleBrowser({ roles }: { roles: RoleEntry[] }) {
 									{role.description}
 								</p>
 
-								<p className="mt-4 text-[10px] uppercase tracking-[0.3em] text-white/55 transition-colors group-hover:text-gold-400 group-focus-visible:text-gold-400">
+								<p className="mt-4 text-[11px] uppercase tracking-[0.3em] text-white/55 transition-colors group-hover:text-gold-400 group-focus-visible:text-gold-400">
 									View heroes →
 								</p>
 							</div>

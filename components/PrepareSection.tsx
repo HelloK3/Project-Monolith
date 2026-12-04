@@ -36,7 +36,7 @@ export default function PrepareSection() {
 								sizes="(max-width: 768px) 25vw, 15vw"
 								className="object-cover object-[50%_20%] brightness-[0.4] saturate-[0.8] transition-[filter,transform] duration-700 group-hover/slice:scale-105 group-hover/slice:brightness-90 group-hover/slice:saturate-100 group-focus-within/slice:brightness-90"
 							/>
-							<span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 to-transparent px-3 pb-5 pt-16 text-center text-[10px] uppercase tracking-[0.3em] text-white opacity-0 transition-opacity duration-500 group-hover/slice:opacity-100 group-focus-within/slice:opacity-100">
+							<span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 to-transparent px-3 pb-5 pt-16 text-center text-[11px] uppercase tracking-[0.3em] text-white opacity-0 transition-opacity duration-500 group-hover/slice:opacity-100 group-focus-within/slice:opacity-100">
 								{hero.name}
 							</span>
 						</Link>
@@ -57,7 +57,7 @@ export default function PrepareSection() {
 					<br />
 					for victory
 				</h2>
-				<p className="mt-6 max-w-md text-base tracking-[0.06em] text-white/80 [text-shadow:0_2px_12px_rgb(0_0_0/0.9)]">
+				<p className="mt-6 max-w-md text-balance text-base tracking-[0.06em] text-white/80 [text-shadow:0_2px_12px_rgb(0_0_0/0.9)]">
 					Meet {heroes.length} heroes, then forge the deck that carries yours.
 				</p>
 				<div className="pointer-events-auto mt-10 flex flex-wrap justify-center gap-3">

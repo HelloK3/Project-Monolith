@@ -26,11 +26,31 @@ body {
 	font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
 }
 
-/* Every large heading uses the condensed display face. */
+/*
+ * One keyboard focus ring for the whole site, in Paragon gold and set off from
+ * the element so it shows on filled gold buttons as well as on the dark page.
+ * It sits in the base layer so components that draw their own ring (lane
+ * cards, role cards, card tiles) still override it with a utility class.
+ */
+@layer base {
+	:focus-visible {
+		/* gold-400. The theme is `inline`, so --color-gold-400 isn't a real CSS variable. */
+		outline: 2px solid #dbbd68;
+		outline-offset: 3px;
+	}
+
+	/* Body copy avoids leaving one word alone on its last line. */
+	p {
+		text-wrap: pretty;
+	}
+}
+
+/* Every large heading uses the condensed display face, balanced so no word sits alone on the last line. */
 h1,
 h3,
 h2 {
 	font-family: var(--font-display), var(--font-sans), sans-serif;
+	text-wrap: balance;
 }
 
 @keyframes fade-in {

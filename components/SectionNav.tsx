@@ -14,7 +14,12 @@ const sections = [
 /**
  * The diamond page index from Paragon's website, pinned to the right edge of
  * the home page. An IntersectionObserver marks whichever section is crossing
- * the middle of the screen as current. Wide screens only.
+ * the middle of the screen as current; over the hero, Prepare for Victory and
+ * the footer no section is current and the index fades out.
+ *
+ * It only shows from 1400px wide, where the diamonds clear the 80rem content
+ * column. The current section's name stays visible from 2xl, where the label
+ * clears it too; below that, names appear on hover and keyboard focus.
  */
 export default function SectionNav() {
 	const [current, setCurrent] = useState<string | null>(null);
@@ -23,7 +28,11 @@ export default function SectionNav() {
 		const observer = new IntersectionObserver(
 			(entries) => {
 				for (const entry of entries) {
-					if (entry.isIntersecting) setCurrent(entry.target.id);
+					const id = entry.target.id;
+					if (entry.isIntersecting) setCurrent(id);
+					// Leaving a section without entering another one means the
+					// middle of the screen is over the hero, Prepare or the footer.
+					else setCurrent((previous) => (previous === id ? null : previous));
 				}
 			},
 			// A thin band across the middle of the viewport.
@@ -39,7 +48,7 @@ export default function SectionNav() {
 	return (
 		<nav
 			aria-label="Page sections"
-			className={`fixed right-6 top-1/2 z-40 hidden -translate-y-1/2 transition-opacity duration-500 xl:block ${
+			className={`fixed right-6 top-1/2 z-40 hidden -translate-y-1/2 transition-opacity duration-500 min-[1400px]:block ${
 				current ? "opacity-100" : "pointer-events-none opacity-0"
 			}`}
 		>
@@ -55,7 +64,9 @@ export default function SectionNav() {
 							>
 								<span
 									className={`transition-colors ${
-										isCurrent ? "text-gold-400" : "text-white/0 group-hover:text-white/60 group-focus-visible:text-white/60"
+										isCurrent
+										? "text-transparent group-hover:text-gold-400 group-focus-visible:text-gold-400 2xl:text-gold-400"
+										: "text-transparent group-hover:text-white/60 group-focus-visible:text-white/60"
 									}`}
 								>
 									{label}

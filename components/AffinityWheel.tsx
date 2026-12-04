@@ -27,8 +27,9 @@ function point(index: number, total: number, radius: number) {
 
 /**
  * The affinities on a ring, in the order of the lore's cycle, with arrows
- * showing which leads to which. Choosing one shows its card trait, a hand of
- * its cards and a link to start a deck with it.
+ * showing which leads to which. Clicking or choosing one with the keyboard
+ * shows its card trait, a hand of its cards and a link to start a deck with
+ * it. Hover only highlights, so the deck link can't change on the way to it.
  */
 export default function AffinityWheel({ entries }: { entries: AffinityEntry[] }) {
 	const [selectedSlug, setSelectedSlug] = useState(entries[0].slug);
@@ -89,7 +90,6 @@ export default function AffinityWheel({ entries }: { entries: AffinityEntry[] })
 								type="button"
 								aria-pressed={isSelected}
 								onClick={() => setSelectedSlug(entry.slug)}
-								onMouseEnter={() => setSelectedSlug(entry.slug)}
 								className="group absolute flex -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-2 outline-none"
 								style={{ left: `${x}%`, top: `${y}%` }}
 							>
@@ -106,7 +106,7 @@ export default function AffinityWheel({ entries }: { entries: AffinityEntry[] })
 									<Glyph src={affinityIcon(entry.slug)} className="size-7 -rotate-45 sm:size-8" style={{ color: entry.color }} />
 								</span>
 								<span
-									className={`text-[10px] uppercase tracking-[0.25em] transition-colors ${
+									className={`text-[11px] uppercase tracking-[0.25em] transition-colors ${
 										isSelected ? "text-white" : "text-white/50 group-hover:text-white/80"
 									}`}
 								>
@@ -147,7 +147,7 @@ export default function AffinityWheel({ entries }: { entries: AffinityEntry[] })
 						href={`/deck?affinities=${selected.slug}`}
 						className="bg-gold-400 px-7 py-4 text-xs font-semibold uppercase tracking-[0.3em] text-black transition-colors hover:bg-gold-300"
 					>
-						Build a {selected.name} deck
+						Build {/^[aeiou]/i.test(selected.name) ? "an" : "a"} {selected.name} deck
 					</Link>
 					<Link
 						href={`/cards?affinity=${selected.slug}`}

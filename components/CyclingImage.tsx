@@ -42,7 +42,7 @@ export default function CyclingImage({ images, sizes, interval = 2600 }: Cycling
 
 			<p
 				aria-hidden="true"
-				className="absolute bottom-3 right-3 bg-black/60 px-2 py-1 text-[9px] uppercase tracking-[0.25em] text-white/75"
+				className="absolute bottom-3 right-3 bg-black/60 px-2 py-1 text-[10px] uppercase tracking-[0.25em] text-white/75"
 			>
 				{images[shown].label}
 			</p>

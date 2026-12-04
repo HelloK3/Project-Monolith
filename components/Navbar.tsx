@@ -76,7 +76,7 @@ export default function Navbar() {
 				{/* Logo */}
 				<Link
 					href="/"
-					className="text-xl font-bold tracking-[0.3em] text-white transition-colors hover:text-gold-400"
+					className="font-display text-2xl font-bold uppercase tracking-[0.2em] text-white transition-colors hover:text-gold-400"
 				>
 					MONOLITH
 				</Link>
@@ -102,11 +102,12 @@ export default function Navbar() {
 					aria-expanded={menuOpen}
 					aria-controls="mobile-menu"
 					onClick={() => setMenuOpen(!menuOpen)}
-					className="-mr-2 flex flex-col gap-1.5 p-2 focus-visible:outline focus-visible:outline-1 focus-visible:outline-gold-400 md:hidden"
+					className="-mr-2.5 flex size-11 flex-col items-center justify-center gap-1.5 md:hidden"
 				>
-					<span className="block h-px w-6 bg-white" />
-					<span className="block h-px w-6 bg-white" />
-					<span className="block h-px w-6 bg-white" />
+					{/* Three lines that fold into an X while the menu is open */}
+					<span className={`block h-px w-6 bg-white transition-transform duration-300 ${menuOpen ? "translate-y-[7px] rotate-45" : ""}`} />
+					<span className={`block h-px w-6 bg-white transition-opacity duration-300 ${menuOpen ? "opacity-0" : ""}`} />
+					<span className={`block h-px w-6 bg-white transition-transform duration-300 ${menuOpen ? "-translate-y-[7px] -rotate-45" : ""}`} />
 				</button>
 			</div>
 
@@ -114,9 +115,9 @@ export default function Navbar() {
 			{menuOpen && (
 				<div
 					id="mobile-menu"
-					className="border-t border-white/10 bg-black/95 px-6 py-6 backdrop-blur-md md:hidden"
+					className="border-t border-white/10 bg-black/95 px-6 py-3 backdrop-blur-md md:hidden"
 				>
-					<div className="flex flex-col gap-5">
+					<div className="flex flex-col">
 						{navLinks.map((link) => (
 							<MobileNavLink
 								key={link.href}
@@ -172,7 +173,7 @@ function MobileNavLink({
 			href={href}
 			onClick={onClick}
 			aria-current={isActive ? "page" : undefined}
-			className={`text-sm uppercase tracking-wider transition-colors hover:text-gold-400 ${
+			className={`py-3 text-sm uppercase tracking-wider transition-colors hover:text-gold-400 ${
 				isActive ? "text-gold-400" : "text-white/80"
 			}`}
 		>

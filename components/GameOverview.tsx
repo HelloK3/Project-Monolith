@@ -124,7 +124,7 @@ function OverviewCard({
 
 				<p className="mt-4 flex-1 leading-7 text-white/60">{description}</p>
 
-				<p className="mt-6 text-[10px] uppercase tracking-[0.3em] text-white/55 transition-colors group-hover:text-gold-400 group-focus-visible:text-gold-400">
+				<p className="mt-6 text-[11px] uppercase tracking-[0.3em] text-white/55 transition-colors group-hover:text-gold-400 group-focus-visible:text-gold-400">
 					{cta} →
 				</p>
 			</div>

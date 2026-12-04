@@ -32,10 +32,14 @@ const areas: { area: MapArea; number: string; title: string; description: string
 
 /**
  * The battlefield map with one card per lane. Hovering or focusing a card
- * lights its lane up on the map; tapping does the same on touch screens.
+ * previews its lane on the map; clicking or tapping pins it, so it stays lit
+ * after the pointer leaves. Clicking the pinned card again unpins it.
  */
 export default function BattlefieldSection() {
-	const [active, setActive] = useState<MapArea | null>(null);
+	const [hovered, setHovered] = useState<MapArea | null>(null);
+	const [pinned, setPinned] = useState<MapArea | null>(null);
+	// A preview wins over the pinned lane while it lasts.
+	const active = hovered ?? pinned;
 
 	// With nothing selected, every lane glows faintly so the layout reads at a glance.
 	const lit: Partial<Record<MapArea, number>> = active
@@ -79,17 +83,18 @@ export default function BattlefieldSection() {
 						<div className="grid gap-px bg-white/10 sm:grid-cols-2">
 							{areas.map(({ area, number, title, description }) => {
 								const isActive = active === area;
+								const isPinned = pinned === area;
 
 								return (
 									<button
 										key={area}
 										type="button"
-										aria-pressed={isActive}
-										onMouseEnter={() => setActive(area)}
-										onMouseLeave={() => setActive(null)}
-										onFocus={() => setActive(area)}
-										onBlur={() => setActive(null)}
-										onClick={() => setActive(isActive ? null : area)}
+										aria-pressed={isPinned}
+										onMouseEnter={() => setHovered(area)}
+										onMouseLeave={() => setHovered(null)}
+										onFocus={() => setHovered(area)}
+										onBlur={() => setHovered(null)}
+										onClick={() => setPinned(isPinned ? null : area)}
 										className={`p-7 text-left transition-colors focus-visible:outline focus-visible:outline-1 focus-visible:-outline-offset-1 focus-visible:outline-gold-400 md:p-8 ${
 											isActive ? "bg-[#1c1c1c]" : "bg-[#111111]"
 										}`}
@@ -102,7 +107,7 @@ export default function BattlefieldSection() {
 											<span
 												style={{ backgroundColor: areaColors[area] }}
 												className={`h-px transition-all duration-300 ${
-													isActive ? "w-10" : "w-0"
+													isPinned ? "w-10" : "w-0"
 												}`}
 											/>
 										</div>
