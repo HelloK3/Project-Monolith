@@ -3,28 +3,24 @@
 import { useState } from "react";
 import MapLayer, { areaColors, type MapArea } from "@/components/MapLayer";
 
-const areas: { area: MapArea; number: string; title: string; description: string }[] = [
+const areas: { area: MapArea; title: string; description: string }[] = [
 	{
 		area: "left",
-		number: "01",
 		title: "Offlane",
 		description: "A long solo lane. Hold your ground, create pressure, and fight from the edge of the battlefield.",
 	},
 	{
 		area: "mid",
-		number: "02",
 		title: "Mid Lane",
 		description: "The shortest route between the bases. Control the center and reach either side of the map quickly.",
 	},
 	{
 		area: "right",
-		number: "03",
 		title: "Duo Lane",
 		description: "A carry and a support share this lane, working together to control their side of the map.",
 	},
 	{
 		area: "jungle",
-		number: "04",
 		title: "Jungle",
 		description: "Paths, camps and the river between the lanes. Junglers move through it to strike where they're least expected.",
 	},
@@ -81,7 +77,7 @@ export default function BattlefieldSection() {
 					{/* Lane cards */}
 					<div>
 						<div className="grid gap-px bg-white/10 sm:grid-cols-2">
-							{areas.map(({ area, number, title, description }) => {
+							{areas.map(({ area, title, description }) => {
 								const isActive = active === area;
 								const isPinned = pinned === area;
 
@@ -100,10 +96,7 @@ export default function BattlefieldSection() {
 										}`}
 									>
 										<div className="flex items-center gap-4">
-											<p className="flex items-center gap-3 text-sm tracking-[0.3em]" style={{ color: areaColors[area] }}>
-												<span aria-hidden="true" className="size-2 rotate-45" style={{ backgroundColor: areaColors[area] }} />
-												{number}
-											</p>
+											<span aria-hidden="true" className="size-2 rotate-45" style={{ backgroundColor: areaColors[area] }} />
 											<span
 												style={{ backgroundColor: areaColors[area] }}
 												className={`h-px transition-all duration-300 ${

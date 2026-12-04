@@ -39,7 +39,6 @@ export default function GameOverview() {
 				<div className="grid gap-6 md:grid-cols-3">
 					<OverviewCard
 						href="/heroes"
-						number="01"
 						title="Heroes"
 						description={`Choose from a roster of ${heroes.length} heroes, each with their own abilities, role and playstyle.`}
 						cta="Browse heroes"
@@ -54,7 +53,6 @@ export default function GameOverview() {
 
 					<OverviewCard
 						href="/cards"
-						number="02"
 						title="Strategy"
 						description="Build a deck of cards to shape your hero's power, then make the right calls with your team at the right time."
 						cta="Explore the cards"
@@ -73,7 +71,6 @@ export default function GameOverview() {
 
 					<OverviewCard
 						href="/#battlefield"
-						number="03"
 						title="The Battlefield"
 						description="Fight through lanes, defeat enemy structures, secure objectives, and push toward the enemy core."
 						cta="See the map"
@@ -95,14 +92,12 @@ export default function GameOverview() {
 
 function OverviewCard({
 	href,
-	number,
 	title,
 	description,
 	cta,
 	visual,
 }: {
 	href: string;
-	number: string;
 	title: string;
 	description: string;
 	cta: string;
@@ -118,8 +113,6 @@ function OverviewCard({
 			</div>
 
 			<div className="flex flex-1 flex-col p-8">
-				<p className="mb-3 text-sm uppercase tracking-widest text-gold-400">{number}</p>
-
 				<h3 className="text-xl font-semibold uppercase tracking-wide text-white">{title}</h3>
 
 				<p className="mt-4 flex-1 leading-7 text-white/60">{description}</p>
