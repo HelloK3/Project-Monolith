@@ -19,7 +19,7 @@ from collections import deque
 from pathlib import Path
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageDraw
 
 root = Path(__file__).resolve().parent.parent
 out_dir = root / "public/images/home"
@@ -33,7 +33,8 @@ opaque = alpha > 150
 
 lanes = opaque & (g >= 44) & (g <= 60) & (abs(r - g) <= 8) & (b >= g - 2) & (b - g <= 6)
 river = opaque & (b - g >= 10) & (b >= 50)
-jungle = opaque & (g >= 28) & (g <= 40) & (b <= 42)
+# Tower centres are a neutral grey in the jungle's range; the jungle floor is always a little blue.
+jungle = opaque & (g >= 28) & (g <= 40) & (b <= 42) & ~((r == g) & (g == b))
 
 
 def grow(mask, steps):
@@ -57,11 +58,45 @@ def tidy(mask, steps=2):
     return grow(shrink(mask, steps), steps)
 
 
-# The bases sit at the top and bottom of the map; cut them off so the three
-# lanes become separate shapes.
+def hull(points):
+    """Convex hull of (x, y) points (monotone chain), as a polygon."""
+    points = sorted(set(map(tuple, points)))
+
+    def cross(o, a, b):
+        return (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0])
+
+    lower, upper = [], []
+    for point in points:
+        while len(lower) >= 2 and cross(lower[-2], lower[-1], point) <= 0:
+            lower.pop()
+        lower.append(point)
+    for point in reversed(points):
+        while len(upper) >= 2 and cross(upper[-2], upper[-1], point) <= 0:
+            upper.pop()
+        upper.append(point)
+    return lower[:-1] + upper[:-1]
+
+
+# The bases at the top and bottom are drawn in the same grey as the lanes, so
+# they have to be cut away by shape. Their round lobes are the only parts wide
+# enough to survive a large opening; the hull around each base's lobes follows
+# its angled sides, so the side lanes run right up to the base instead of
+# stopping at a straight line across the map.
+lobes = tidy(lanes, 22)
+bases = np.zeros_like(lanes)
+for top, bottom in ((0, int(size * 0.30)), (int(size * 0.70), size)):
+    band = np.zeros_like(lobes)
+    band[top:bottom] = lobes[top:bottom]
+    ys, xs = np.nonzero(band)
+    outline = Image.new("L", (size, size), 0)
+    ImageDraw.Draw(outline).polygon(hull(np.stack([xs, ys], 1)), fill=255)
+    bases |= np.array(outline) > 0
+bases = grow(bases, 8)  # take in the base's outer rim too
+
+lanes &= ~bases
+lanes[: int(size * 0.15)] = False  # the top and bottom tips of the bases
+lanes[int(size * 0.85) :] = False
 base_top, base_bottom = int(size * 0.24), int(size * 0.76)
-lanes[:base_top] = False
-lanes[base_bottom:] = False
 jungle[: base_top - 20] = False
 jungle[base_bottom + 20 :] = False
 lanes = tidy(lanes)
@@ -103,7 +138,45 @@ for region in components(bridged):
     name = "left" if x < 0.4 else "right" if x > 0.6 else "mid"
     lane_areas[name] |= region & (lanes | river)
 
-areas = {**lane_areas, "jungle": jungle | river}
+# Where a lane meets a base, a thin dark line splits off a scrap of the base:
+# the flared gate in front of the mid lane and slivers of rim beside the side
+# lanes. Drop small pieces that touch a base; keep the rest (tower centres are
+# small pieces too, but sit out in the lanes).
+near_bases = grow(bases, 20)
+for name, mask in lane_areas.items():
+    kept = np.zeros_like(mask)
+    for piece in components(mask):
+        if piece.sum() < 1500 and (piece & near_bases).any():
+            continue
+        kept |= piece
+    lane_areas[name] = kept
+
+# The jungle is everything inside the ring of lanes and bases. The same dark
+# floor colour also runs round the outside of the map and fills the tower
+# centres, so flood in from the edge of the image, stopping at the lanes and
+# bases, and drop whatever the flood reaches.
+all_lanes = lane_areas["left"] | lane_areas["mid"] | lane_areas["right"]
+# A closing (grow, then shrink back) bridges the breaks where the river crosses the lanes.
+walls = shrink(grow(all_lanes | bases, 12), 9)
+outside = np.zeros_like(walls)
+queue = deque((y, x) for y in (0, size - 1) for x in range(size) if not walls[y, x])
+for y, x in queue:
+    outside[y, x] = True
+while queue:
+    y, x = queue.popleft()
+    for ny, nx in ((y + 1, x), (y - 1, x), (y, x + 1), (y, x - 1)):
+        if 0 <= ny < size and 0 <= nx < size and not walls[ny, nx] and not outside[ny, nx]:
+            outside[ny, nx] = True
+            queue.append((ny, nx))
+
+inner_jungle = (jungle | river) & ~outside & ~walls
+# Tower centres are small pieces sitting right against a lane.
+near_lanes = grow(all_lanes, 4)
+for piece in components(inner_jungle):
+    if piece.sum() < 400 and (piece & near_lanes).any():
+        inner_jungle &= ~piece
+
+areas = {**lane_areas, "jungle": inner_jungle}
 
 for name, mask in areas.items():
     image = np.zeros((size, size, 4), np.uint8)
